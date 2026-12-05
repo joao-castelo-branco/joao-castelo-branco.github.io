@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Range and Latitude Testing Methodology — João Castelo Branco, ABC</title>
+  <meta name="description" content="The Two Extremes Method and the Extrema DR application: how to objectively measure digital cinema camera dynamic range without optical contamination." />
+  <meta name="author" content="João Castelo Branco, ABC" />
+  <link rel="canonical" href="https://joao-castelo-branco.com/sobre-a-cinematografia/metodologia-teste-camera/en/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://joao-castelo-branco.com/sobre-a-cinematografia/metodologia-teste-camera/" />
+  <link rel="alternate" hreflang="en" href="https://joao-castelo-branco.com/sobre-a-cinematografia/metodologia-teste-camera/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://joao-castelo-branco.com/sobre-a-cinematografia/metodologia-teste-camera/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="João Castelo Branco, ABC" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:title" content="Dynamic Range and Latitude Testing Methodology" />
+  <meta property="og:description" content="The Two Extremes Method and the Extrema DR application: how to objectively measure digital cinema camera dynamic range without optical contamination." />
+  <meta property="og:url" content="https://joao-castelo-branco.com/sobre-a-cinematografia/metodologia-teste-camera/en/" />
+  <meta property="og:image" content="https://joao-castelo-branco.com/sobre-a-cinematografia/metodologia-teste-camera/images-en/image1.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Dynamic Range and Latitude Testing Methodology",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "João Castelo Branco, ABC",
+      "url": "https://joao-castelo-branco.com"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "João Castelo Branco, ABC",
+      "url": "https://joao-castelo-branco.com"
+    },
+    "url": "https://joao-castelo-branco.com/sobre-a-cinematografia/metodologia-teste-camera/en/",
+    "image": "https://joao-castelo-branco.com/sobre-a-cinematografia/metodologia-teste-camera/images-en/image1.png",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "description": "The Two Extremes Method and the Extrema DR application: how to objectively measure digital cinema camera dynamic range without optical contamination."
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #050505;
+      --elevated: #0c0c0d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #f0f0ee;
+      --secondary: #9c9ca1;
+      --muted: #5a5a60;
+      --accent: #d8c3a5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "Inter", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.85;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 5, 5, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.4rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .back-link {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--text); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+    .share-btn {
+      background: none;
+      border: 1px solid var(--border-strong);
+      color: var(--secondary);
+      font-family: inherit;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .share-btn:hover { color: var(--text); border-color: var(--text); }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+    .lang-switch a, .lang-switch span {
+      text-decoration: none;
+      color: var(--secondary);
+      padding-bottom: 2px;
+    }
+    .lang-switch span.active {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom: 1px solid var(--accent);
+    }
+    .lang-switch a:hover { color: var(--text); }
+
+    article.essay {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+    }
+    .essay-meta {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+    .author {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--text);
+      margin: 3.25rem 0 1.15rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      letter-spacing: 0.01em;
+    }
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text);
+      margin: 2.25rem 0 0.85rem;
+    }
+    h4 {
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 1.75rem 0 0.7rem;
+    }
+    p {
+      font-size: 1.02rem;
+      font-weight: 300;
+      color: var(--secondary);
+      margin-bottom: 1.45rem;
+    }
+    strong {
+      font-weight: 500;
+      color: var(--text);
+    }
+    ul {
+      margin: 1rem 0 1.75rem 1.25rem;
+      color: var(--secondary);
+      font-weight: 300;
+      font-size: 0.98rem;
+    }
+    li { margin-bottom: 0.75rem; }
+
+    .formula-box {
+      margin: 1.75rem 0;
+      padding: 1.25rem 1.5rem;
+      border-left: 1px solid var(--accent);
+      background: var(--elevated);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overflow-x: auto;
+    }
+    .formula-label {
+      display: block;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .figure-block {
+      margin: 2.5rem 0;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      padding: 1rem;
+    }
+    .figure-block img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .figure-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .table-wrap {
+      margin: 1.5rem 0 2.25rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    th, td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    td {
+      color: var(--secondary);
+      font-weight: 300;
+    }
+    th:first-child, td:first-child {
+      text-align: left;
+      color: var(--text);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .essay-footer {
+      margin-top: 4rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footer-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .footer-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(216, 195, 165, 0.35);
+      padding-bottom: 2px;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 5, 5, 0.95);
+      padding: 2rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border: 1px solid var(--border-strong);
+    }
+    .lightbox-caption {
+      margin-top: 0.9rem;
+      font-size: 0.82rem;
+      color: var(--secondary);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="/?lang=en#sobre-a-cinematografia" class="back-link">← On Cinematography</a>
+      <div class="header-actions">
+        <button class="share-btn" onclick="shareArticle(this)">Share</button>
+        <div class="lang-switch">
+          <a href="../">PT</a><span class="active">ENG</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <article class="essay">
+    <span class="essay-meta">Technical Essay • Methodology &amp; Sensor</span>
+    <h1>Dynamic Range and Latitude Testing Methodology</h1>
+    <div class="author">João Castelo Branco, ABC</div>
+
+    <p>If we look up 10 dynamic range and latitude tests for the exact same camera, we will likely find 10 different results, often similar, yet never identical. This happens because there are many ways to measure and define the limits and elasticity of a digital cinema signal.</p>
+
+    <p>Our testing methodology consists of two main stages: measuring dynamic range through what I have been calling the "Two Extremes Method", now powered by the <strong>Extrema DR</strong> application, and the stand-in test, running an exposure wedge across every native ISO or Exposure Index (EI), which is the traditional test among cinematographers. That second stage breaks down into two analytical moments: evaluating signal behavior on set and assessing latitude in post-production. I have also used this stand-in test to evaluate color management and look development during pre-production for a film or TV series. Running a bracketed scale remains an essential tool for seeing what happens in actual cinematography practice and how the image holds up when manipulated in the grading suite. Meanwhile, the Two Extremes reading gives us a repeatable, comparable measurement of the camera signal's dynamic range from just two exposures per sensitivity setting. In this article, we will focus specifically on this first stage, using the automated measurement of <strong>Extrema DR</strong>.</p>
+
+    <h2>Dynamic Range Testing — From ND Step Charts to the Two Extremes Method</h2>
+
+    <p>In the first version of this methodology, we started with an acrylic prototype featuring 21 backlit steps, each fitted with a neutral density (ND) lighting gel reducing transmission by 1 stop relative to the previous patch, mounted over a cinema LED panel such as an ARRI SkyPanel S60, Litepanels Gemini, or Aputure Nova. While the prototype performed as intended in earlier tests (such as our evaluation of the Sony Venice 2), hands-on experience across subsequent camera tests revealed practical limitations that led us to a cleaner, more direct approach.</p>
+
+    <p>Gelatin and ND filters suffer from wear, heat buildup, and cumulative density drift over time, demanding constant verification and recalibration. In addition, there was an optical bottleneck in the highlights: the brightest windows bleed light into adjacent areas inside the lens (<em>veiling glare</em>), lowering local contrast, tilting the steps on the waveform, and obscuring the true thickness of the noise floor.</p>
+
+    <p>At the same time, the procedure we had developed in DaVinci Resolve to validate the process and calculate lens contrast loss, measuring the distance in stops between middle gray and clipping directly from the manufacturer's own logarithmic curve, proved to be a more accurate solution. Every cinema camera encodes light according to a precise mathematical function described in the manufacturer's white paper (Canon Log 2, ARRI LogC4, Sony S-Log3, RED Log3G10, among others). Once we know the math of that curve and read the exact signal values where noise ends and clipping begins, we can calculate dynamic range in stops without relying on physical charts or suffering optical contamination from the lens during that measurement.</p>
+
+    <p>We began using DaVinci Resolve to simulate a gray scale progressing in photographic stops, using only the camera's darkest point (the base of the curve) and brightest point (the clipping point). That allowed us to accurately determine how many stops separated the camera's darkest point from its brightest point at each ISO without a physical chart, requiring only one lens-capped exposure and one clipped exposure. However, that procedure still relied on visually reading a waveform to establish where the signal clipped at each ISO, which is objective and easy to verify, and where we could count the first valid stop as the signal trace separated from the noise floor.</p>
+
+    <p>That method represented a significant advance in our methodology and made testing much faster and more objective, yet it still depended on visually inspecting a waveform, where tool brightness sensitivity and subtle boundaries in the signal trace could shift our perception of what counted as a "valid stop." To automate that calculation and eliminate subjective eye judgment, we developed the <strong>Extrema DR</strong> application.</p>
+
+    <h3>How the Two Extremes Method Works in Extrema DR</h3>
+
+    <p>Instead of photographing a 21-step staircase, we capture just two uncompressed, unmanaged frames exported as 16-bit TIFF or DPX stills at Full Data Levels from DaVinci Resolve in DaVinci YRGB mode (with no color management) for each native ISO and Exposure Index (EI) we want to evaluate:</p>
+
+    <ul>
+      <li><strong>Black Frame (lens capped):</strong> Records the electrical and thermal behavior of the sensor in complete darkness. From this frame, the application reads the pixel distribution, computes the mean (pedestal), and measures the standard deviation (σ) of the signal amplitude, which corresponds to the thickness of the noise floor on a waveform.</li>
+      <li><strong>Full Clip (saturated signal):</strong> A clipped (completely overexposed) frame in the highlights used to identify the exact code value where the signal hits its encoding ceiling (flat clipping).</li>
+    </ul>
+
+    <p>To prevent peripheral circuit heat (<em>sensor glow</em>) in the Black Frame or optical vignetting fall-off in the Full Clip from skewing the readings, the application analyzes a configurable central Region of Interest (ROI, defaulting to 100% with zero upscaling, downscaling, or interpolation that could alter noise density). It then applies the manufacturer's official inverse logarithmic equation to convert both the noise boundary and the clipping point back into linear light and calculate the distance in stops referenced to 18% middle gray.</p>
+
+    <h4>Clean Signal Multiplier</h4>
+
+    <p>The <strong>Clean Signal Multiplier (k · σ)</strong> slider sets the statistical threshold above which the app begins counting clean signal in the shadows. In practice, <strong>Extrema DR</strong> takes the standard deviation (σ) measured from the Black Frame, multiplies it by the chosen k factor, and projects that amplitude onto the official Log curve pedestal to find how much linear light the signal must exceed to stand clear of the noise floor. Lower values (such as 0.5 or 1.0) tolerate larger fluctuations and count more shadow stops, while allowing more noise inside the "clean" zone (which can require heavier denoising in post-production, especially at high EIs). Mid-range values (such as 2.0 or 2.5) apply a tighter cut into noise oscillation, reducing counted shadow stops in exchange for a cleaner margin. Higher values (3.0 and above) enforce a much stricter criterion, spanning nearly the entire statistical noise spread and narrowing the shadow count even further. What matters most is keeping the same k value when comparing EIs or cameras side by side, and adjusting it when you want to test how your noise tolerance shifts the low-end reading.</p>
+
+    <h3>Case Study: Canon EOS C400 (Cinema Exposure Mode)</h3>
+
+    <p>To illustrate the method in action, below are the results from a test of the <strong>Canon EOS C400</strong> recording in <strong>Canon Log 2</strong> (in <em>Cinema Exposure</em> mode, evaluated with a noise multiplier of k = 1.0σ and native base ISOs locked manually to observe each circuit).</p>
+
+    <figure class="figure-block">
+      <img src="../images-en/image1.png" alt="Extrema DR report — Canon EOS C400" onclick="openZoom(this.src, 'Extrema DR report — Canon EOS C400 (Canon Log 2, k = 1.0σ)')" />
+      <figcaption class="figure-caption">
+        <span><em>Extrema DR report, Canon EOS C400</em></span>
+        <span>Click image to zoom</span>
+      </figcaption>
+    </figure>
+
+    <h4>Base ISO 800 (Locked)</h4>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Exposure Index (EI)</th>
+            <th>Total DR (Clean Signal)</th>
+            <th>Above 18% (Highlights)</th>
+            <th>Below 18% (Shadows)</th>
+            <th>Clip (% IRE)</th>
+            <th>Noise σ (% IRE)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Base 800, EI 200</td>
+            <td>12.84 stops</td>
+            <td>+4.32 stops</td>
+            <td>-8.52 stops</td>
+            <td>70.66%</td>
+            <td>0.487%</td>
+          </tr>
+          <tr>
+            <td>Base 800, EI 400</td>
+            <td>12.86 stops</td>
+            <td>+5.32 stops</td>
+            <td>-7.54 stops</td>
+            <td>77.91%</td>
+            <td>0.935%</td>
+          </tr>
+          <tr>
+            <td>Base 800, EI 800</td>
+            <td>12.90 stops</td>
+            <td>+6.32 stops</td>
+            <td>-6.58 stops</td>
+            <td>85.17%</td>
+            <td>1.751%</td>
+          </tr>
+          <tr>
+            <td>Base 800, EI 1600</td>
+            <td>12.95 stops</td>
+            <td>+7.32 stops</td>
+            <td>-5.63 stops</td>
+            <td>92.43%</td>
+            <td>3.161%</td>
+          </tr>
+          <tr>
+            <td>Base 800, EI 3200</td>
+            <td>13.08 stops</td>
+            <td>+8.32 stops</td>
+            <td>-4.76 stops</td>
+            <td>99.69%</td>
+            <td>5.198%</td>
+          </tr>
+          <tr>
+            <td>Base 800, EI 6400</td>
+            <td>12.37 stops</td>
+            <td>+8.32 stops</td>
+            <td>-4.05 stops</td>
+            <td>99.69%</td>
+            <td>7.524%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Comparison Across the Three Native Base ISOs (at Each Circuit's Nominal EI)</h4>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Circuit / Nominal Point</th>
+            <th>Total DR (Clean Signal)</th>
+            <th>Above 18% (Highlights)</th>
+            <th>Below 18% (Shadows)</th>
+            <th>Clip (% IRE)</th>
+            <th>Noise σ (% IRE)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Base 800, EI 800</td>
+            <td>12.90 stops</td>
+            <td>+6.32 stops</td>
+            <td>-6.58 stops</td>
+            <td>85.17%</td>
+            <td>1.751%</td>
+          </tr>
+          <tr>
+            <td>Base 3200, EI 3200</td>
+            <td>12.13 stops</td>
+            <td>+6.32 stops</td>
+            <td>-5.81 stops</td>
+            <td>85.17%</td>
+            <td>2.864%</td>
+          </tr>
+          <tr>
+            <td>Base 12800, EI 12800</td>
+            <td>11.49 stops</td>
+            <td>+6.32 stops</td>
+            <td>-5.17 stops</td>
+            <td>85.17%</td>
+            <td>4.230%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>How to Read the Report and Understand the Noise Calculation (σ)</h3>
+
+    <p>To read these tables from a cinematographer's perspective, look at each column in relation to 18% middle gray, which acts as our zero reference line:</p>
+
+    <ul>
+      <li><strong>Total DR (Clean Signal):</strong> The sum of usable stops above and below 18% middle gray up to the saturation ceiling, after subtracting the noise floor threshold defined for the test.</li>
+      <li><strong>Above 18% (Highlights) and Below 18% (Shadows):</strong> Show how tonal headroom is distributed between highlights and shadows at that specific EI. In practical terms, this tells you whether you are trading shadow margin for highlight protection or vice versa.</li>
+      <li><strong>Clip (% IRE):</strong> Indicates the exact IRE percentage where the signal hits its saturation ceiling. When raising the EI within the same native base (from EI 200 to EI 3200 on Base 800), the clip point shifts upward accordingly, opening up extra highlight headroom.</li>
+      <li><strong>Noise σ (% IRE):</strong> Represents the <strong>standard deviation</strong> of the pixels measured in the Black Frame (lens capped), expressed as an IRE percentage. First, the app calculates the mean (μ) across all N pixels in the analyzed area, the dark pedestal level, and then measures how much each individual pixel (xᵢ) fluctuates around that mean:</li>
+    </ul>
+
+    <div class="formula-box">
+      <span class="formula-label">Base Noise Formula</span>
+      σ = √[ (1 / N) · ∑ (xᵢ − μ)² ] &nbsp;(for i from 1 to N)
+    </div>
+
+    <p>In waveform terms, σ corresponds to the thickness of the noise band: the higher the σ value, the wider and stronger the sensor's noise fluctuation. The application multiplies this σ value by the chosen k factor (k · σ) and applies the manufacturer's inverse log equation starting from the reference pedestal to determine how much linear light is required for the signal to emerge above that noise floor, thereby establishing the shadow boundary.</p>
+
+    <p>Looking at the Canon EOS C400 data, the camera's behavior becomes immediately clear:</p>
+
+    <ul>
+      <li><strong>Highlight headroom gain:</strong> For every 1-stop increase in EI within Base 800, the clipping ceiling advances by an exact <strong>+1.00 stop</strong> (+4.32 → +5.32 → +6.32 → +7.32 → +8.32 stops), until hitting the curve ceiling at 99.69% IRE at EI 3200. At EI 6400, because the highlight ceiling can go no higher while noise keeps climbing, clean dynamic range drops from 13.08 to 12.37 stops.</li>
+      <li><strong>Shadow trade-off:</strong> With the native base locked, noise (σ) roughly doubles with every 1-stop EI push (0.49% → 0.94% → 1.75% → 3.16%), consuming roughly 0.95 stops of shadow margin per step.</li>
+      <li><strong>Comparison across native bases:</strong> At each circuit's nominal EI (800, 3200, and 12800), highlight headroom remains identical at +6.32 stops (85.17% IRE), while higher baseline noise (σ) reduces clean dynamic range from 12.90 stops (Base 800) to 12.13 stops (Base 3200) and 11.49 stops (Base 12800).</li>
+    </ul>
+
+    <h2>Definitions, Criteria, and Solutions</h2>
+
+    <h3>Objective Criteria for Dynamic Range: Clean Signal vs. Commercial Range</h3>
+
+    <p>Every dynamic range measurement requires deciding where noise ends and usable image information begins. Traditional laboratory protocols typically rely on an arbitrary minimum Signal-to-Noise Ratio threshold (such as SNR = 1, where signal amplitude equals noise amplitude).</p>
+
+    <p>In our <strong>Extrema DR</strong> workflow, instead of relying on an arbitrary SNR convention, we anchor the lower boundary directly to the measured thickness of the Black Frame noise floor using a standard deviation multiplier (k · σ):</p>
+
+    <ul>
+      <li><strong>Clean Usable Signal:</strong> The range of stops sitting above that noise threshold up to the clipping point. This represents the reliable tonal margin a cinematographer can expose for on set without relying on heavy denoising to rescue the image.</li>
+      <li><strong>Commercial Marketing Range:</strong> The extra 3 to 4 stops frequently advertised in manufacturer brochures (when we see a camera rated at "16 stops" of DR) sit mixed beneath this threshold, inside the noise floor. Signal does exist there, but it is intermingled with the baseline noise inherent to the nature of an image captured by a digital sensor.</li>
+    </ul>
+
+    <h3>Lens Compensation and Signal Readout Rigor</h3>
+
+    <p>In the earlier version of this methodology, the main technical hurdle was lens <em>veiling glare</em> caused by intense light from the brightest chart windows, creating a milky haze, tilting step levels on the waveform, and lowering image contrast.</p>
+
+    <p>By switching to the Two Extremes Method in <strong>Extrema DR</strong>, we eliminate the backlit chart and read numerical Code Values and IRE levels directly from the file using the manufacturer's official math. This removes visual estimation errors from monitor brightness or waveform scaling, reserving lens and bracketed scale tests for evaluating optical character, flare, and real-world color rendition on set.</p>
+
+    <h2>Conclusion</h2>
+
+    <p>Separating analytical dynamic range measurement (via <strong>Extrema DR</strong>) from practical exposure scale and <strong>latitude</strong> testing gives us a clearer diagnosis of any cinema camera. This provides consistent, repeatable numbers to compare native bases and EIs.</p>
+
+    <p>As always, keep in mind that these tests evaluate the camera signal's response to scene light. In any production workflow, it is essential to verify how that signal holds up once transformed through the display color space and gamma curve intended for final delivery.</p>
+
+    <div class="essay-footer">
+      <span>João Castelo Branco, ABC</span>
+      <div class="footer-actions">
+        <button class="share-btn" onclick="copyArticleUrl(this)">Copy link</button>
+        <a href="/extrema-dr/" class="footer-link">Extrema DR</a>
+        <a href="https://github.com/joao-castelo-branco/extrema-dr" target="_blank" rel="noopener" class="footer-link">GitHub ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <div id="zoom-lightbox" class="lightbox" onclick="closeZoom()">
+    <img id="zoom-img" src="" alt="" />
+    <div id="zoom-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script>
+    function openZoom(src, caption) {
+      document.getElementById('zoom-img').src = src;
+      document.getElementById('zoom-caption').textContent = caption;
+      document.getElementById('zoom-lightbox').classList.add('open');
+    }
+    function closeZoom() {
+      document.getElementById('zoom-lightbox').classList.remove('open');
+      document.getElementById('zoom-img').src = '';
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeZoom();
+    });
+    function copyArticleUrl(btn) {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+      });
+    }
+    function shareArticle(btn) {
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: window.location.href }).catch(() => {});
+      } else {
+        copyArticleUrl(btn);
+      }
+    }
+  </script>
+</body>
+</html>
