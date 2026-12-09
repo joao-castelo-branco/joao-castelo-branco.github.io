@@ -319,18 +319,108 @@
       font-size: 0.82rem;
       color: var(--secondary);
     }
+  
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(5, 5, 5, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .nav-bar {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.35rem 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .brand {
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f0f0ee;
+      text-decoration: none;
+    }
+    nav.menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.55rem;
+    }
+    .nav-link {
+      color: rgba(240, 240, 238, 0.76);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: #f0f0ee;
+    }
+    .nav-link.active {
+      border-bottom-color: #c8a97e;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding-left: 1rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.74rem;
+      color: #5a5a60;
+    }
+    .lang-btn {
+      background: none;
+      border: none;
+      color: rgba(240, 240, 238, 0.65);
+      cursor: pointer;
+      font-size: 0.74rem;
+      font-family: inherit;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      padding: 0;
+    }
+    .lang-btn.active {
+      color: #f0f0ee;
+      font-weight: 600;
+    }
+    .article-top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 640px) {
+      .nav-bar { padding: 1.1rem 1.25rem; }
+      nav.menu { gap: 1rem; }
+    }
+
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-inner">
-      <a href="/#sobre-a-cinematografia" class="back-link">← Sobre a cinematografia</a>
-      <div class="header-actions">
-        <button class="share-btn" onclick="shareArticle(this)">Compartilhar</button>
-        <div class="lang-switch">
-          <span class="active">PT</span><a href="./en/">ENG</a>
+    <header class="site-header">
+    <div class="nav-bar">
+      <a href="/#home" class="brand">João Castelo Branco, ABC</a>
+      <nav class="menu" aria-label="Menu">
+        <a href="/#filmes" class="nav-link">Filmes</a>
+        <a href="/#sobre" class="nav-link">Sobre</a>
+        <a href="/#sobre-a-cinematografia" class="nav-link active">Sobre a cinematografia</a>
+        <a href="/#consultoria" class="nav-link">Consultoria e P&amp;D em cinematografia digital</a>
+        <a href="/#contato" class="nav-link">Contato</a>
+        <div class="lang-toggle" aria-label="Idioma">
+          <span class="lang-btn active">PT</span>
+          <span>/</span>
+          <a href="./en/" class="lang-btn">ENG</a>
         </div>
-      </div>
+      </nav>
     </div>
   </header>
 

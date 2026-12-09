@@ -1060,6 +1060,30 @@
         if (dict[key]) el.textContent = dict[key];
       });
     }
+
+    // Suporte a links diretos vindos dos artigos (#filmes, #sobre, #sobre-a-cinematografia, #consultoria, #contato) e ?lang=en
+    function handleInitialRoute() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("lang") === "en") {
+        setLang("en");
+      }
+      const rawHash = window.location.hash.replace("#", "");
+      const mapHash = {
+        "home": "home",
+        "filmes": "filmes",
+        "sobre": "sobre",
+        "escritos": "escritos",
+        "sobre-a-cinematografia": "escritos",
+        "consultoria": "consultoria",
+        "contato": "contato"
+      };
+      if (mapHash[rawHash]) {
+        navigate(mapHash[rawHash]);
+      }
+    }
+    window.addEventListener("DOMContentLoaded", handleInitialRoute);
+    window.addEventListener("hashchange", handleInitialRoute);
+
   </script>
 </body>
 </html>
