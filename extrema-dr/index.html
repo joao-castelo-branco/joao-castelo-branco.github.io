@@ -3,90 +3,1595 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Extrema DR — João Castelo Branco, ABC</title>
+  <title>EXTREMA DR — João Castelo Branco, ABC</title>
+  <meta name="description" content="Análise de alcance dinâmico de sensores para cinema digital pelo Método dos Dois Extremos. Desenvolvido por João Castelo Branco, ABC." />
+  <meta name="author" content="João Castelo Branco, ABC" />
+  <link rel="canonical" href="https://joao-castelo-branco.com/extrema-dr/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="João Castelo Branco, ABC" />
+  <meta property="og:title" content="EXTREMA DR — Análise de Alcance Dinâmico de Sensores para Cinema Digital" />
+  <meta property="og:description" content="Medição analítica de alcance dinâmico de sensores digitais pelo Método dos Dois Extremos, utilizando as equações inversas oficiais dos fabricantes." />
+  <meta property="og:url" content="https://joao-castelo-branco.com/extrema-dr/" />
+  <meta property="og:image" content="https://joao-castelo-branco.com/extrema-dr/images/image19.png" />
+
   <style>
     :root {
       --bg: #050505;
-      --border: rgba(255, 255, 255, 0.09);
+      --elevated: #0c0c0d;
+      --surface: #111114;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.22);
       --text: #f0f0ee;
-      --dim: #a0a0a6;
+      --secondary: #9c9ca1;
       --muted: #5a5a60;
-      --accent: #c8a97e;
+      --accent: #d8c3a5;
+      --tech: #8bb4c9;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Arial, sans-serif;
+      font-family: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "Inter", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.85;
+      line-height: 1.8;
     }
-    a { color: inherit; text-decoration: none; }
-    header { border-bottom: 1px solid var(--border); }
-    .nav-bar {
-      max-width: 1100px;
+
+    a { color: inherit; }
+
+    /* ================= HEADER ================= */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 5, 5, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .nav-inner {
+      max-width: 1240px;
       margin: 0 auto;
       padding: 1.35rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
-    .brand { font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 5rem 2rem 6rem;
-    }
-    .num {
+
+    .back-link {
       font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--text); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-anchors {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .nav-anchors a {
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-anchors a:hover { color: var(--text); }
+
+    @media (max-width: 820px) {
+      .nav-anchors { display: none; }
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding-left: 1rem;
+      border-left: 1px solid var(--border);
+      font-size: 0.72rem;
       letter-spacing: 0.14em;
       color: var(--muted);
-      display: block;
-      margin-bottom: 0.75rem;
     }
-    h1 {
-      font-size: 2rem;
-      font-weight: 400;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1.5rem;
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: var(--secondary);
+      font-family: inherit;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    /* ================= LAYOUT CONTAINER ================= */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4.5rem 2rem 6rem;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding-bottom: 4rem;
+      margin-bottom: 4rem;
       border-bottom: 1px solid var(--border);
     }
-    p {
-      color: var(--dim);
-      font-weight: 300;
-      margin-bottom: 1.75rem;
-      font-size: 1.02rem;
+
+    .kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.9rem;
     }
-    .links {
+
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-author {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 2rem;
+    }
+
+    .hero-lead {
+      max-width: 760px;
+      font-size: 1.04rem;
+      font-weight: 300;
+      color: var(--secondary);
+      margin-bottom: 2.5rem;
+      line-height: 1.85;
+    }
+
+    .hero-lead strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.75rem;
-      margin-top: 2rem;
+      align-items: center;
+      gap: 1.15rem;
+      margin-bottom: 1.1rem;
     }
-    .subtle-link {
-      font-size: 0.84rem;
+
+    /* Botão Download Desabilitado / Pré-lançamento */
+    .btn-download-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1.4rem;
+      background: var(--elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--secondary);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    .btn-methodology {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.4rem;
+      background: transparent;
+      border: 1px solid rgba(216, 195, 165, 0.45);
       color: var(--accent);
-      border-bottom: 1px solid rgba(200, 169, 126, 0.35);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-methodology:hover {
+      background: rgba(216, 195, 165, 0.08);
+      border-color: var(--accent);
+    }
+
+    .release-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 720px;
+    }
+
+    /* ================= SECTION HEADINGS ================= */
+    .section-block {
+      margin-bottom: 4.5rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--tech);
+      display: block;
+      margin-bottom: 0.65rem;
+    }
+
+    h2.section-title {
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+
+    .section-intro {
+      max-width: 780px;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--secondary);
+      margin-bottom: 2.25rem;
+    }
+
+    /* ================= QUICK INDEX BAR ================= */
+    .guide-toc {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      margin-bottom: 3rem;
+      background: var(--elevated);
+    }
+
+    @media (max-width: 900px) {
+      .guide-toc { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .guide-toc { grid-template-columns: 1fr; }
+    }
+
+    .toc-item {
+      padding: 1.15rem 1.25rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .toc-item:hover { background: var(--surface); }
+
+    .toc-num {
+      display: block;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .toc-label {
+      font-size: 0.84rem;
+      color: var(--text);
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    /* ================= GUIDE PARTS (DETAILS / EXPANDABLE) ================= */
+    details.guide-part {
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      margin-bottom: 1.5rem;
+    }
+
+    details.guide-part > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      user-select: none;
+      transition: background 0.2s ease;
+    }
+
+    details.guide-part > summary::-webkit-details-marker { display: none; }
+    details.guide-part > summary:hover { background: rgba(255, 255, 255, 0.02); }
+
+    .part-header-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .part-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .part-title {
+      font-size: 1.18rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .part-toggle-icon {
+      font-size: 1.2rem;
+      color: var(--secondary);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    details.guide-part[open] .part-toggle-icon {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .part-body {
+      padding: 0.5rem 1.75rem 2.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .part-body p {
+      font-size: 0.98rem;
+      font-weight: 300;
+      color: var(--secondary);
+      margin: 1.25rem 0;
+      max-width: 820px;
+    }
+
+    .part-body strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .part-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.42rem;
+      color: var(--text);
+    }
+
+    .part-body h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text);
+      margin: 2.25rem 0 0.85rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .part-body h3:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .part-body ul, .part-body ol {
+      margin: 0.85rem 0 1.4rem 1.35rem;
+      color: var(--secondary);
+      font-weight: 300;
+      font-size: 0.96rem;
+      max-width: 820px;
+    }
+
+    .part-body li { margin-bottom: 0.65rem; }
+
+    .callout-box {
+      margin: 1.4rem 0;
+      padding: 1.1rem 1.35rem;
+      background: var(--elevated);
+      border-left: 2px solid var(--accent);
+      font-size: 0.93rem;
+      color: var(--secondary);
+      max-width: 820px;
+    }
+
+    .callout-box.warning {
+      border-left-color: #d97757;
+    }
+
+    /* ================= SCREENSHOTS GRID ================= */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .shots-grid.single {
+      grid-template-columns: 1fr;
+      max-width: 780px;
+    }
+
+    .shots-grid.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 840px) {
+      .shots-grid, .shots-grid.three { grid-template-columns: 1fr; }
+    }
+
+    figure.shot-card {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    figure.shot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: opacity 0.2s ease;
+    }
+
+    figure.shot-card img:hover { opacity: 0.92; }
+
+    figure.shot-card figcaption {
+      margin-top: 0.65rem;
+      font-size: 0.79rem;
+      line-height: 1.5;
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .zoom-badge {
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ================= METRICS & CURVES ================= */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    @media (max-width: 760px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+
+    .metric-cell {
+      padding: 1.5rem 1.75rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--elevated);
+    }
+
+    .metric-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .metric-desc {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--secondary);
+    }
+
+    .curves-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .curve-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      padding: 0.45rem 0.85rem;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* ================= CASE STUDIES (COMING SOON) ================= */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 760px) {
+      .cases-grid { grid-template-columns: 1fr; }
+    }
+
+    .case-placeholder {
+      padding: 1.75rem;
+      border: 1px dashed var(--border-strong);
+      background: var(--elevated);
+    }
+
+    .case-badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .case-placeholder h3 {
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    .case-placeholder p {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      font-weight: 300;
+    }
+
+    /* ================= MACOS INSTALL NOTE ================= */
+    .install-box {
+      padding: 1.75rem 2rem;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+    }
+
+    .install-box h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .install-box ol {
+      margin-left: 1.25rem;
+      color: var(--secondary);
+      font-size: 0.94rem;
+      font-weight: 300;
+    }
+
+    .install-box li { margin-bottom: 0.45rem; }
+
+    /* ================= FOOTER ================= */
+    footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 2rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(216, 195, 165, 0.35);
       padding-bottom: 2px;
     }
+
+    /* ================= LIGHTBOX ================= */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(5, 5, 5, 0.96);
+      padding: 2rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 84vh;
+      object-fit: contain;
+      border: 1px solid var(--border-strong);
+    }
+
+    .lightbox-caption {
+      margin-top: 0.9rem;
+      font-size: 0.84rem;
+      color: var(--secondary);
+      text-align: center;
+      max-width: 820px;
+    }
+
+    /* ================= BILINGUAL TOGGLE ================= */
+    .lang-en { display: none; }
+    body.en-mode .lang-pt { display: none; }
+    body.en-mode .lang-en { display: block; }
+    body.en-mode span.lang-en,
+    body.en-mode a.lang-en { display: inline-flex; }
+    body.en-mode span.lang-pt,
+    body.en-mode a.lang-pt { display: none; }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="nav-bar">
-      <a href="/" class="brand">João Castelo Branco, ABC</a>
-      <a href="/" style="font-size: 0.78rem; color: var(--dim);">← Voltar ao site</a>
+    <div class="nav-inner">
+      <a href="/#consultoria" class="back-link">
+        <span class="lang-pt">← Consultoria e P&amp;D em cinematografia digital</span>
+        <span class="lang-en">← Consulting &amp; R&amp;D in digital cinematography</span>
+      </a>
+
+      <div class="header-right">
+        <nav class="nav-anchors" aria-label="Seções da página">
+          <a href="#guia-tecnico">
+            <span class="lang-pt">Guia Técnico</span>
+            <span class="lang-en">Technical Guide</span>
+          </a>
+          <a href="#metricas-curvas">
+            <span class="lang-pt">Relatório &amp; Curvas</span>
+            <span class="lang-en">Report &amp; Curves</span>
+          </a>
+          <a href="#estudos-de-caso">
+            <span class="lang-pt">Estudos de Caso</span>
+            <span class="lang-en">Case Studies</span>
+          </a>
+          <a href="#instalacao-macos">macOS</a>
+        </nav>
+
+        <div class="lang-switch" aria-label="Idioma">
+          <button id="btn-pt" class="lang-btn active" onclick="setLang('pt')">PT</button>
+          <span>/</span>
+          <button id="btn-en" class="lang-btn" onclick="setLang('en')">ENG</button>
+        </div>
+      </div>
     </div>
   </header>
-  <main>
-    <span class="num">03 / SENSOR & DYNAMIC RANGE</span>
-    <h1>Extrema DR</h1>
-    <p>Aplicativo desenvolvido para avaliar de forma objetiva o dynamic range (intervalo dinâmico) de câmeras e sensores digitais, mensurando latitude, piso de ruído e comportamento em altas luzes.</p>
-    <p style="font-size: 0.94rem; color: var(--muted);">An application built to objectively measure and verify the dynamic range of digital cameras and sensors, analyzing latitude, noise floor, and highlight roll-off.</p>
-    <div class="links">
-      <a href="https://github.com/joao-castelo-branco/extrema-dr" target="_blank" rel="noopener" class="subtle-link">Repositório GitHub (extrema-dr) ↗</a>
-      <a href="/" class="subtle-link">← Página principal</a>
-    </div>
+
+  <main class="container">
+
+    <!-- ================= 1. HERO ================= -->
+    <section class="hero">
+      <span class="kicker">
+        <span class="lang-pt">Consultoria e P&amp;D em cinematografia digital</span>
+        <span class="lang-en">Consulting &amp; R&amp;D in digital cinematography</span>
+      </span>
+
+      <h1>EXTREMA DR</h1>
+
+      <div class="hero-subtitle">
+        <span class="lang-pt">Análise de alcance dinâmico de sensores para cinema digital</span>
+        <span class="lang-en">Cinema Camera Sensor Dynamic Range Analyzer</span>
+      </div>
+
+      <div class="hero-author">
+        <span class="lang-pt">Desenvolvido por João Castelo Branco, ABC</span>
+        <span class="lang-en">Developed by João Castelo Branco, ABC</span>
+      </div>
+
+      <div class="lang-pt">
+        <p class="hero-lead">
+          Aplicativo desenvolvido para medir de forma objetiva, repetível e sem contaminação ótica o alcance dinâmico (<em>dynamic range</em>) de câmeras de cinema digital pelo <strong>Método dos Dois Extremos</strong> — avaliando o piso real de ruído térmico/eletrônico e o teto de saturação diretamente a partir das equações logarítmicas inversas oficiais dos fabricantes.
+        </p>
+      </div>
+
+      <div class="lang-en">
+        <p class="hero-lead">
+          Application designed to objectively and repeatably measure digital cinema camera sensor dynamic range without optical contamination using the <strong>Two Extremes Method</strong> — computing the true thermal/electronic noise floor and saturation ceiling directly from official manufacturer inverse logarithmic equations.
+        </p>
+      </div>
+
+      <div class="cta-row">
+        <!--
+          QUANDO PUBLICAR O INSTALADOR (.dmg), SUBSTITUA O BLOCO ABAIXO PELO LINK ATIVO:
+          <a href="URL_DO_DMG_NO_GITHUB_RELEASES_OU_DRIVE" class="btn-methodology">Download macOS (.dmg) ↓</a>
+        -->
+        <span class="btn-download-soon" aria-disabled="true">
+          <span class="status-dot"></span>
+          <span class="lang-pt">Download macOS (.dmg) — Em breve</span>
+          <span class="lang-en">Download macOS (.dmg) — Coming soon</span>
+        </span>
+
+        <a href="/sobre-a-cinematografia/metodologia-teste-camera/" class="btn-methodology lang-pt">
+          Ler artigo completo sobre a metodologia →
+        </a>
+        <a href="/sobre-a-cinematografia/metodologia-teste-camera/en/" class="btn-methodology lang-en">
+          Read the full methodology article →
+        </a>
+      </div>
+
+      <p class="release-note">
+        <span class="lang-pt">Versão de testes em fase final de validação e registro de autoria. O protocolo completo de captura e extração já está disponível abaixo para consulta no set e na ilha de edição.</span>
+        <span class="lang-en">Test build currently in final validation and authorship registration. The complete capture and frame extraction protocol is available below for on-set and post-production reference.</span>
+      </p>
+    </section>
+
+    <!-- ================= 2. GUIA TÉCNICO COMPLETO ================= -->
+    <section id="guia-tecnico" class="section-block">
+      <span class="section-tag">
+        <span class="lang-pt">Protocolo Operacional • Set &amp; Pós-Produção</span>
+        <span class="lang-en">Operational Protocol • On-Set &amp; Post-Production</span>
+      </span>
+
+      <h2 class="section-title">
+        <span class="lang-pt">Guia Técnico: Do Set ao DaVinci Resolve — Protocolo de Captura e Extração de Frames para o Extrema DR</span>
+        <span class="lang-en">Technical Guide: From Set to DaVinci Resolve — Frame Capture and Extraction Protocol for Extrema DR</span>
+      </h2>
+
+      <div class="lang-pt">
+        <p class="section-intro">
+          Este guia estabelece o fluxo completo de trabalho, desde a captação no set de filmagem até a extração neutra dos quadros em TIFF de 16 bits no DaVinci Resolve e análise no <strong>Extrema DR</strong>, garantindo que os arquivos representem fielmente a física do sensor sem interferências de pós-produção ou compressão de níveis.
+        </p>
+      </div>
+
+      <div class="lang-en">
+        <p class="section-intro">
+          This guide establishes the complete workflow—from on-set capture to neutral 16-bit TIFF frame extraction in DaVinci Resolve and analysis in <strong>Extrema DR</strong>—ensuring that image files accurately represent sensor physics without post-production transforms or level truncation.
+        </p>
+      </div>
+
+      <!-- Índice rápido das 5 partes -->
+      <div class="guide-toc">
+        <a href="#parte-1" class="toc-item">
+          <span class="toc-num">01</span>
+          <span class="toc-label">
+            <span class="lang-pt">No Set: Método dos Dois Extremos</span>
+            <span class="lang-en">On Set: Two Extremes Method</span>
+          </span>
+        </a>
+        <a href="#parte-2" class="toc-item">
+          <span class="toc-num">02</span>
+          <span class="toc-label">
+            <span class="lang-pt">Configuração Neutra no Resolve</span>
+            <span class="lang-en">Neutral Setup in Resolve</span>
+          </span>
+        </a>
+        <a href="#parte-3" class="toc-item">
+          <span class="toc-num">03</span>
+          <span class="toc-label">
+            <span class="lang-pt">Timeline &amp; Scopes</span>
+            <span class="lang-en">Timeline &amp; Scopes</span>
+          </span>
+        </a>
+        <a href="#parte-4" class="toc-item">
+          <span class="toc-num">04</span>
+          <span class="toc-label">
+            <span class="lang-pt">Exportação TIFF 16-bit (Deliver)</span>
+            <span class="lang-en">16-bit TIFF Export (Deliver)</span>
+          </span>
+        </a>
+        <a href="#parte-5" class="toc-item">
+          <span class="toc-num">05</span>
+          <span class="toc-label">
+            <span class="lang-pt">Análise no Extrema DR</span>
+            <span class="lang-en">Extrema DR Analysis</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- ========== PARTE 1 ========== -->
+      <details id="parte-1" class="guide-part" open>
+        <summary>
+          <div class="part-header-text">
+            <span class="part-kicker">
+              <span class="lang-pt">Parte 1 de 5</span>
+              <span class="lang-en">Part 1 of 5</span>
+            </span>
+            <span class="part-title">
+              <span class="lang-pt">No Set — O Método dos Dois Extremos</span>
+              <span class="lang-en">On Set — The Two Extremes Method</span>
+            </span>
+          </div>
+          <span class="part-toggle-icon">+</span>
+        </summary>
+
+        <div class="part-body">
+          <div class="lang-pt">
+            <p>Para cada sensibilidade (<strong>ISO / EI</strong>) avaliada, capture apenas dois clipes curtos (1 frame já seria o suficiente). Se a câmera tiver mais de um ISO base nativo, repita a operação para cada ISO/EI nos dois ou mais ISOs base. Via de regra, as câmeras variam o ISO em intervalos de ⅓ de stop, mas aconselhamos tirar as medidas apenas nos stops cheios — por exemplo: <code>100</code>, <code>200</code>, <code>400</code>, <code>800</code>, <code>1600</code>, <code>3200</code>, <code>6400</code>, <code>12.800</code> e assim por diante. Para facilitar a importação automática no <strong>Extrema DR</strong>, faça a captura do <strong>Black Frame</strong> de cada ISO/EI primeiro e, em seguida, do <strong>White Clip</strong> (frame clipado).</p>
+            <p>Como o objetivo é medir o comportamento puro do sensor, utilize sempre o formato <strong>RAW</strong> na maior resolução nativa da câmera (ex.: Canon Cinema RAW, ARRI RAW, RED R3D, Sony X-OCN) e na menor compressão disponível.</p>
+            <div class="callout-box">
+              <strong>Dica de Auditoria (Opcional):</strong> Caso queira medir a intensidade do redutor de ruído interno da câmera, repita a mesma sequência gravando em um codec compactado em curva Log (ex.: XF-AVC, XF-HEVC, XAVC, H.264, H.265).
+            </div>
+
+            <h3>1. O Black Frame (Piso de Ruído)</h3>
+            <ul>
+              <li>Tampe a lente ou o corpo da câmera (<em>port cap</em>) e garanta ausência total de entrada de luz no sensor.</li>
+              <li><strong>Objetivo:</strong> Mapear o pedestal eletrônico e o ruído térmico do sensor no escuro absoluto. Na waveform RGB do seu monitor, a imagem deverá ficar semelhante às referências abaixo (a espessura da linha aumenta conforme o aumento progressivo do ISO/EI):</li>
+            </ul>
+          </div>
+
+          <div class="lang-en">
+            <p>For each evaluated sensitivity (<strong>ISO / EI</strong>), capture only two short clips (a single frame is sufficient). If the camera features dual or multiple native base ISOs, repeat the procedure across each ISO/EI for every native base ISO. While cameras typically adjust ISO in 1/3-stop increments, we recommend measuring full stops only—for example: <code>100</code>, <code>200</code>, <code>400</code>, <code>800</code>, <code>1600</code>, <code>3200</code>, <code>6400</code>, <code>12,800</code>, and so on. To streamline automatic batch ingestion in <strong>Extrema DR</strong>, capture the <strong>Black Frame</strong> for each ISO/EI first, followed by the <strong>White Clip</strong> (clipped frame).</p>
+            <p>Because the goal is to measure pure sensor behavior, always record in <strong>RAW</strong> at the camera's highest native resolution (e.g., Canon Cinema RAW, ARRI RAW, RED R3D, Sony X-OCN) using the lowest available compression ratio.</p>
+            <div class="callout-box">
+              <strong>Auditing Tip (Optional):</strong> To measure the strength of the camera's internal noise reduction, repeat the exact same sequence recording in a compressed Log codec (e.g., XF-AVC, XF-HEVC, XAVC, H.264, H.265).
+            </div>
+
+            <h3>1. The Black Frame (Noise Floor)</h3>
+            <ul>
+              <li>Cap the lens or camera body (<em>port cap</em>) to ensure zero light reaches the sensor.</li>
+              <li><strong>Objective:</strong> Map the electronic pedestal and thermal noise floor of the sensor in total darkness. On your monitor's RGB waveform, the trace should resemble the references below (the thickness of the noise band increases progressively with higher ISO/EI):</li>
+            </ul>
+          </div>
+
+          <div class="shots-grid three">
+            <figure class="shot-card">
+              <img src="images/image1.png" alt="Waveform RGB Black Frame ISO/EI baixo" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Waveform RGB de EI/ISO baixo (ex.: ISO 200 / EI 200)</span>
+                  <span class="lang-en">RGB Waveform at low EI/ISO (e.g., ISO 200 / EI 200)</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <img src="images/image2.png" alt="Waveform RGB Black Frame ISO/EI alto" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Waveform RGB de EI/ISO mais alto (ex.: ISO 6400 / EI 800)</span>
+                  <span class="lang-en">RGB Waveform at higher EI/ISO (e.g., ISO 6400 / EI 800)</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <img src="images/image3.png" alt="Waveform RGB Parade do Black Frame" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Comportamento dos três canais na waveform estilo Parade</span>
+                  <span class="lang-en">Three-channel trace on an RGB Parade waveform</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lang-pt">
+            <h3>2. O Full Clip / White Clip (Teto de Saturação)</h3>
+            <ul>
+              <li>Aponte a câmera para uma fonte de luz uniforme e superexponha completamente a imagem até que <strong>os três canais RGB (Vermelho, Verde e Azul)</strong> atinjam o corte plano máximo na waveform RGB (com canais sobrepostos) ou na waveform estilo <em>Parade</em> (com os canais separados lado a lado).</li>
+            </ul>
+            <div class="callout-box warning">
+              <strong>Atenção:</strong> Certifique-se de que nenhum canal fique abaixo do limite de saturação do sinal; o sinal precisa estar 100% clipado de forma uniforme. Se um dos canais não atingir o teto (como o canal azul nos exemplos incorretos abaixo), <strong>o teste não irá funcionar</strong>.
+            </div>
+          </div>
+
+          <div class="lang-en">
+            <h3>2. The Full Clip / White Clip (Saturation Ceiling)</h3>
+            <ul>
+              <li>Aim the camera at a uniform light source and severely overexpose the image until <strong>all three RGB channels (Red, Green, and Blue)</strong> reach a flat clipping ceiling on an RGB overlay waveform or an RGB Parade waveform.</li>
+            </ul>
+            <div class="callout-box warning">
+              <strong>Warning:</strong> Make sure no individual channel falls below the saturation threshold; the signal must be uniformly 100% clipped. If one color channel fails to reach full saturation (such as the blue channel in the incorrect examples below), <strong>the test will not work</strong>.
+            </div>
+          </div>
+
+          <div class="shots-grid three">
+            <figure class="shot-card">
+              <img src="images/image4.png" alt="Waveform RGB Full Clip certo" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt"><strong>Certo:</strong> Waveform RGB com apenas uma linha branca única no teto; qualquer cor abaixo indica clipping incompleto.</span>
+                  <span class="lang-en"><strong>Correct:</strong> Single flat white line at the ceiling; any colored trace below means incomplete clipping.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <img src="images/image5.png" alt="Waveform RGB Full Clip errado" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt"><strong>Errado (Waveform RGB):</strong> Canal azul abaixo do teto de saturação.</span>
+                  <span class="lang-en"><strong>Incorrect (RGB Waveform):</strong> Blue channel below saturation ceiling.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <img src="images/image6.png" alt="Waveform Parade Full Clip errado" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt"><strong>Errado (Waveform Parade):</strong> Mesma imagem evidenciando o canal azul sem clipping.</span>
+                  <span class="lang-en"><strong>Incorrect (Parade Waveform):</strong> Same signal showing the unclipped blue channel.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <!-- ========== PARTE 2 ========== -->
+      <details id="parte-2" class="guide-part" open>
+        <summary>
+          <div class="part-header-text">
+            <span class="part-kicker">
+              <span class="lang-pt">Parte 2 de 5</span>
+              <span class="lang-en">Part 2 of 5</span>
+            </span>
+            <span class="part-title">
+              <span class="lang-pt">Configuração Neutra no DaVinci Resolve</span>
+              <span class="lang-en">Neutral Setup in DaVinci Resolve</span>
+            </span>
+          </div>
+          <span class="part-toggle-icon">+</span>
+        </summary>
+
+        <div class="part-body">
+          <div class="lang-pt">
+            <p>Antes de importar ou exportar qualquer quadro, o projeto no DaVinci Resolve precisa ser configurado para operar de forma estritamente neutra, sem gerenciamento automático de cor, redimensionamento espacial ou cortes de escala de vídeo.</p>
+            <h3>1. Project Settings &gt; Master Settings</h3>
+            <ul>
+              <li>Abra <strong>Project Settings</strong> (ícone de engrenagem no canto inferior direito) e acesse a aba <strong>Master Settings</strong>:</li>
+              <li><strong>Timeline resolution:</strong> Configure exatamente na resolução nativa do arquivo gravado. Isso evita qualquer interpolação (<em>upscaling</em> ou <em>downscaling</em>) que alteraria a estatística do ruído.</li>
+              <li><strong>Video Monitoring &gt; Data levels:</strong> Selecione <strong>Full</strong> (nunca <em>Video</em> ou <em>Auto</em>).</li>
+            </ul>
+          </div>
+
+          <div class="lang-en">
+            <p>Before importing or exporting any frames, configure the DaVinci Resolve project to operate in a strictly neutral pipeline, free from automatic color management, spatial scaling, or video-level range clipping.</p>
+            <h3>1. Project Settings &gt; Master Settings</h3>
+            <ul>
+              <li>Open <strong>Project Settings</strong> (bottom-right gear icon) and select <strong>Master Settings</strong>:</li>
+              <li><strong>Timeline resolution:</strong> Match the exact native resolution of the recorded clip to prevent any spatial interpolation (upscaling or downscaling) that would alter noise statistics.</li>
+              <li><strong>Video Monitoring &gt; Data levels:</strong> Select <strong>Full</strong> (never <em>Video</em> or <em>Auto</em>).</li>
+            </ul>
+          </div>
+
+          <div class="shots-grid">
+            <figure class="shot-card">
+              <img src="images/image7.png" alt="Project Settings Master Settings Timeline Resolution" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Project Settings &gt; Master Settings: Timeline resolution nativa 1:1.</span>
+                  <span class="lang-en">Project Settings &gt; Master Settings: Native 1:1 timeline resolution.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <img src="images/image8.png" alt="Project Settings Video Monitoring Data levels Full" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Project Settings &gt; Master Settings: Video Monitoring &gt; Data levels em Full.</span>
+                  <span class="lang-en">Project Settings &gt; Master Settings: Video Monitoring &gt; Data levels set to Full.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lang-pt">
+            <h3>2. Project Settings &gt; Color Management &amp; Image Scaling</h3>
+            <ul>
+              <li><strong>Image Scaling:</strong> Em <em>Mismatched resolution files</em>, selecione <strong>Center crop with no resizing</strong> para garantir mapeamento de pixel 1:1.</li>
+              <li><strong>Color Management:</strong> Defina <strong>Color Science</strong> como <strong>DaVinci YRGB</strong> (padrão). Não utilize <em>DaVinci YRGB Color Managed</em> nem <em>ACES</em>, e mantenha <strong>3D Input/Output LUT</strong> desativados.</li>
+            </ul>
+          </div>
+
+          <div class="lang-en">
+            <h3>2. Project Settings &gt; Color Management &amp; Image Scaling</h3>
+            <ul>
+              <li><strong>Image Scaling:</strong> Under <em>Mismatched resolution files</em>, select <strong>Center crop with no resizing</strong> to guarantee 1:1 pixel mapping.</li>
+              <li><strong>Color Management:</strong> Set <strong>Color Science</strong> to <strong>DaVinci YRGB</strong> (standard). Do not use <em>DaVinci YRGB Color Managed</em> or <em>ACES</em>, and keep <strong>3D Input/Output LUTs</strong> disabled.</li>
+            </ul>
+          </div>
+
+          <div class="shots-grid single">
+            <figure class="shot-card">
+              <img src="images/image9.png" alt="Project Settings Color Management DaVinci YRGB" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Project Settings &gt; Color Management: DaVinci YRGB padrão sem LUTs de entrada ou saída.</span>
+                  <span class="lang-en">Project Settings &gt; Color Management: Standard DaVinci YRGB with no Input/Output LUTs.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <!-- ========== PARTE 3 ========== -->
+      <details id="parte-3" class="guide-part" open>
+        <summary>
+          <div class="part-header-text">
+            <span class="part-kicker">
+              <span class="lang-pt">Parte 3 de 5</span>
+              <span class="lang-en">Part 3 of 5</span>
+            </span>
+            <span class="part-title">
+              <span class="lang-pt">Preparação da Timeline e Conferência de Scopes</span>
+              <span class="lang-en">Timeline Preparation and Scopes Verification</span>
+            </span>
+          </div>
+          <span class="part-toggle-icon">+</span>
+        </summary>
+
+        <div class="part-body">
+          <div class="lang-pt">
+            <h3>1. Decodificação RAW (Aba Edit / Color)</h3>
+            <p>Importe os clipes para a <em>Media Pool</em> e monte-os na linha do tempo. Selecione os clipes e verifique no <strong>Inspector &gt; Image (Camera RAW)</strong>:</p>
+            <ul>
+              <li><strong>Decode Using:</strong> Está em <code>Project</code> ou <code>Clip</code> mantendo o <strong>Color Space</strong> e <strong>Gamma</strong> originais do fabricante (ex.: <em>Canon Cinema Gamut</em> / <em>Canon Log 2</em>).</li>
+              <li><strong>ISO:</strong> Corresponde ao valor exato capturado no set.</li>
+              <li><strong>Ajustes:</strong> Todos os controles de <em>Exposure</em>, <em>Highlights</em>, <em>Shadows</em>, <em>Lift</em>, <em>Gain</em> e <em>Contrast</em> estão zerados (<code>0.00</code>).</li>
+              <li>Na aba <strong>Color</strong>, confirme que não há nenhum <em>node</em> com ajustes de correção ativo.</li>
+            </ul>
+          </div>
+
+          <div class="lang-en">
+            <h3>1. RAW Decoding (Edit / Color Page)</h3>
+            <p>Import the clips into the <em>Media Pool</em> and place them on the timeline. Select the clips and verify in <strong>Inspector &gt; Image (Camera RAW)</strong>:</p>
+            <ul>
+              <li><strong>Decode Using:</strong> Is set to <code>Project</code> or <code>Clip</code> while preserving the manufacturer's native <strong>Color Space</strong> and <strong>Gamma</strong> (e.g., <em>Canon Cinema Gamut</em> / <em>Canon Log 2</em>).</li>
+              <li><strong>ISO:</strong> Matches the exact sensitivity value recorded on set.</li>
+              <li><strong>Controls:</strong> All adjustments for <em>Exposure</em>, <em>Highlights</em>, <em>Shadows</em>, <em>Lift</em>, <em>Gain</em>, and <em>Contrast</em> are set to zero (<code>0.00</code>).</li>
+              <li>On the <strong>Color</strong> page, confirm that no grading nodes are active.</li>
+            </ul>
+          </div>
+
+          <div class="shots-grid">
+            <figure class="shot-card">
+              <img src="images/image10.png" alt="Inspector Image Camera RAW" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Inspector &gt; Image (Camera RAW) com parâmetros neutros e curva nativa.</span>
+                  <span class="lang-en">Inspector &gt; Image (Camera RAW) with neutral parameters and native log curve.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <img src="images/image11.png" alt="Aba Color sem nodes ativos" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Aba Color sem nenhum node de correção ativo.</span>
+                  <span class="lang-en">Color page with zero active grading nodes.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lang-pt">
+            <h3>2. Inspeção nos Scopes (Waveform e RGB Parade)</h3>
+            <p>Abra a janela <strong>Scopes</strong> (<em>Workspace &gt; Video Scopes</em>) para auditar visualmente os extremos antes de exportar:</p>
+            <ul>
+              <li><strong>No Black Frame (Base de Ruído):</strong> Na Waveform e no RGB Parade, observe a faixa de ruído na base do gráfico (próxima ao pedestal da curva, ~7–12 IRE no Canon Log 2). Note como em ISOs/EIs mais altos a espessura dessa faixa se alarga naturalmente devido ao ganho eletrônico.</li>
+            </ul>
+          </div>
+
+          <div class="lang-en">
+            <h3>2. Scopes Inspection (Waveform and RGB Parade)</h3>
+            <p>Open the <strong>Scopes</strong> window (<em>Workspace &gt; Video Scopes</em>) to visually audit both extremes prior to export:</p>
+            <ul>
+              <li><strong>In the Black Frame (Noise Floor):</strong> On the Waveform and RGB Parade, inspect the noise band at the bottom of the trace (near the curve's black pedestal, ~7–12 IRE in Canon Log 2). At higher ISOs/EIs, this band naturally widens due to electronic gain.</li>
+            </ul>
+          </div>
+
+          <div class="shots-grid">
+            <figure class="shot-card">
+              <img src="images/image12.png" alt="Scopes Resolve Black Frame ISO baixo" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Black Frame — EI/ISO baixo (ex.: ISO 200 / EI 200).</span>
+                  <span class="lang-en">Black Frame — Low EI/ISO (e.g., ISO 200 / EI 200).</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <img src="images/image13.png" alt="Scopes Resolve Black Frame ISO alto" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Black Frame — EI/ISO mais alto (ex.: ISO 6400 / EI 800).</span>
+                  <span class="lang-en">Black Frame — Higher EI/ISO (e.g., ISO 6400 / EI 800).</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lang-pt">
+            <ul>
+              <li><strong>No Full Clip (Sinal Saturado):</strong> Na Waveform RGB, os três canais (R, G e B) devem formar uma linha horizontal perfeitamente reta no teto da curva logarítmica, sem degraus ou quedas nas bordas.</li>
+            </ul>
+          </div>
+
+          <div class="lang-en">
+            <ul>
+              <li><strong>In the Full Clip (Saturated Signal):</strong> On the RGB Waveform, all three channels (R, G, and B) must form a completely flat horizontal line at the logarithmic ceiling, with no steps or edge fall-off.</li>
+            </ul>
+          </div>
+
+          <div class="shots-grid">
+            <figure class="shot-card">
+              <img src="images/image14.png" alt="Scopes Resolve Full Clip certo" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt"><strong>Certo:</strong> Três canais perfeitamente alinhados no teto de clipping.</span>
+                  <span class="lang-en"><strong>Correct:</strong> All three channels aligned at the clipping ceiling.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <img src="images/image15.png" alt="Scopes Resolve Full Clip errado" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt"><strong>Errado:</strong> Canal abaixo do limite de clipping (queda/degrau).</span>
+                  <span class="lang-en"><strong>Incorrect:</strong> One channel falling below the clipping threshold.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <!-- ========== PARTE 4 ========== -->
+      <details id="parte-4" class="guide-part" open>
+        <summary>
+          <div class="part-header-text">
+            <span class="part-kicker">
+              <span class="lang-pt">Parte 4 de 5</span>
+              <span class="lang-en">Part 4 of 5</span>
+            </span>
+            <span class="part-title">
+              <span class="lang-pt">Exportação em TIFF 16-bit pela Página Deliver (Método Recomendado)</span>
+              <span class="lang-en">Exporting 16-bit TIFFs via the Deliver Page (Recommended Method)</span>
+            </span>
+          </div>
+          <span class="part-toggle-icon">+</span>
+        </summary>
+
+        <div class="part-body">
+          <div class="lang-pt">
+            <p>Desaconselha-se a exportação via <em>Grab Still</em> da aba Color (a menos que você saiba configurar os níveis de saída); a extração deve ser feita pela página <strong>Deliver</strong>, onde há controle explícito sobre os formatos e escalas de dados.</p>
+
+            <h3>1. Separação dos Quadros na Timeline</h3>
+            <ul>
+              <li>Corte cada clipe para conter apenas <strong>1 único frame</strong> estável na linha do tempo. Coloque os clipes em ordem sequencial alternada: <code>01 Black Frame</code>, <code>02 Full Clip</code>, <code>03 Black Frame</code>, <code>04 Full Clip</code>, e assim por diante. <em>(Nota: organizar cada ISO nativo em uma track separada da timeline facilita a organização visual, mas não é obrigatório).</em></li>
+            </ul>
+          </div>
+
+          <div class="lang-en">
+            <p>Using <em>Grab Still</em> from the Color page is discouraged unless you explicitly control output level scaling; instead, perform frame extraction from the <strong>Deliver</strong> page to guarantee <strong>Full Data Levels</strong>.</p>
+
+            <h3>1. Isolating Single Frames on the Timeline</h3>
+            <ul>
+              <li>Trim each clip down to a <strong>single stable frame</strong> on the timeline. Arrange the clips in sequential alternating order: <code>01 Black Frame</code>, <code>02 Full Clip</code>, <code>03 Black Frame</code>, <code>04 Full Clip</code>, and so on. <em>(Note: placing each native ISO on a separate timeline track helps visual organization, though it is optional).</em></li>
+            </ul>
+          </div>
+
+          <div class="shots-grid single">
+            <figure class="shot-card">
+              <img src="images/image16.png" alt="Timeline organizada em ordem alternada" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Timeline organizada com 1 frame por clipe em ordem alternada (Black Frame / Full Clip).</span>
+                  <span class="lang-en">Timeline arranged with 1 frame per clip in alternating order (Black Frame / Full Clip).</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lang-pt">
+            <h3>2. Configurações da Aba Video (Render Settings)</h3>
+            <ul>
+              <li><strong>Render:</strong> Selecione <strong>Individual clips</strong> (para exportar cada quadro como um arquivo separado).</li>
+              <li><strong>Export Video:</strong> Marque a caixa e configure:
+                <ul>
+                  <li><strong>Format:</strong> <code>TIFF</code></li>
+                  <li><strong>Codec:</strong> <code>RGB 16 bits</code></li>
+                  <li><strong>Resolution:</strong> <code>Timeline Resolution</code> (ex.: <code>6000 x 3164</code>)</li>
+                  <li><strong>Compression:</strong> <code>None</code></li>
+                  <li>Expanda <strong>Advanced Settings</strong> e defina <strong>Data Levels</strong> como <strong>Full</strong>.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <h3>3. Configurações da Aba File (Nomenclatura Automática)</h3>
+            <ul>
+              <li><strong>Filename:</strong> Marque a opção <strong>Custom name</strong>, edite para o nome da câmera e clique no símbolo <code>+</code> ao lado direito da caixa de texto para adicionar a opção <code>ISO</code> — assim cada frame terá o ISO usado no nome, facilitando a importação no <strong>Extrema DR</strong>.</li>
+              <li>Marque <strong>Use unique filenames</strong> e selecione <strong>Prefix</strong>. Isso numera automaticamente os arquivos na ordem da timeline (<code>0001_C400_ISO...</code>, <code>0002_C400_ISO...</code>), permitindo o carregamento automático em lote (<strong>Batch Import</strong>) dentro do <strong>Extrema DR</strong>.</li>
+              <li><strong>Location:</strong> Escolha uma pasta do seu computador para salvar os frames.</li>
+              <li><strong>Exportação:</strong> Clique em <strong>Add to Render Queue</strong> e depois em <strong>Render All</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="lang-en">
+            <h3>2. Video Tab Configuration (Render Settings)</h3>
+            <ul>
+              <li><strong>Render:</strong> Select <strong>Individual clips</strong> (so each frame exports as its own separate file).</li>
+              <li><strong>Export Video:</strong> Check the box and configure:
+                <ul>
+                  <li><strong>Format:</strong> <code>TIFF</code></li>
+                  <li><strong>Codec:</strong> <code>RGB 16 bits</code></li>
+                  <li><strong>Resolution:</strong> <code>Timeline Resolution</code> (e.g., <code>6000 x 3164</code>)</li>
+                  <li><strong>Compression:</strong> <code>None</code></li>
+                  <li>Expand <strong>Advanced Settings</strong> and set <strong>Data Levels</strong> to <strong>Full</strong>.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <h3>3. File Tab Configuration (Automatic Sequential Naming)</h3>
+            <ul>
+              <li><strong>Filename:</strong> Select <strong>Custom name</strong>, enter the camera name, and click the <code>+</code> icon on the right side of the text field to insert the <code>ISO</code> metadata tag so each frame carries its sensitivity in the filename.</li>
+              <li>Check <strong>Use unique filenames</strong> and select <strong>Prefix</strong>. This automatically numbers files in timeline order (<code>0001_C400_ISO...</code>, <code>0002_C400_ISO...</code>), enabling automatic <strong>Batch Import</strong> in <strong>Extrema DR</strong>.</li>
+              <li><strong>Location:</strong> Select your destination folder.</li>
+              <li><strong>Render:</strong> Click <strong>Add to Render Queue</strong> and then click <strong>Render All</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="shots-grid">
+            <figure class="shot-card">
+              <img src="images/image17.png" alt="Deliver Video Settings TIFF 16-bit Full" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Página Deliver &gt; Aba Video: Individual clips, TIFF RGB 16 bits, Compression None, Data Levels Full.</span>
+                  <span class="lang-en">Deliver Page &gt; Video Tab: Individual clips, 16-bit RGB TIFF, Compression None, Data Levels Full.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <img src="images/image18.png" alt="Deliver File Settings Custom name ISO Prefix" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Página Deliver &gt; Aba File: Custom name + tag ISO, Use unique filenames + Prefix.</span>
+                  <span class="lang-en">Deliver Page &gt; File Tab: Custom name + ISO tag, Use unique filenames + Prefix.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <!-- ========== PARTE 5 ========== -->
+      <details id="parte-5" class="guide-part" open>
+        <summary>
+          <div class="part-header-text">
+            <span class="part-kicker">
+              <span class="lang-pt">Parte 5 de 5</span>
+              <span class="lang-en">Part 5 of 5</span>
+            </span>
+            <span class="part-title">
+              <span class="lang-pt">Configuração e Análise no Extrema DR</span>
+              <span class="lang-en">Extrema DR Setup and Analysis</span>
+            </span>
+          </div>
+          <span class="part-toggle-icon">+</span>
+        </summary>
+
+        <div class="part-body">
+          <div class="lang-pt">
+            <ol>
+              <li><strong>Identificação da Câmera e Curva Log:</strong> Edite o nome da câmera e escolha o espaço de cor e curva gamma correspondentes.</li>
+              <li><strong>Importação dos Arquivos:</strong> Se todos os passos anteriores foram feitos conforme o indicado, utilize o modo de <strong>Importação Rápida em Lote (Batch Import)</strong>: basta arrastar todos os TIFFs ordenados por nome da pasta em que foram salvos. Caso a nomenclatura ou a ordem não tenha sido seguida, é possível importar cada frame individualmente em cada ponto. Depois de importar tudo, confira se a identificação de cada ISO/EI está correta; caso não nomeie automaticamente de maneira exata, edite manualmente o rótulo de cada ponto.</li>
+              <li><strong>Multiplicador de Ruído Limpo (k · σ) e Relatório PDF:</strong> Configure o <strong>Multiplicador de Ruído Limpo (k · σ)</strong> desejado (padrão recomendado: <code>2.5</code>) e role para baixo para encontrar o botão de exportação do relatório completo em <strong>PDF</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="lang-en">
+            <ol>
+              <li><strong>Camera Identification and Log Curve:</strong> Enter the camera model name and select the matching color space and logarithmic gamma curve.</li>
+              <li><strong>Importing Frames:</strong> If all previous steps were followed, use <strong>Quick Batch Import</strong>: simply drag and drop all name-sorted TIFF files from your export folder. If naming or ordering was not followed, upload each frame individually into its corresponding slot. Verify that every ISO/EI step is properly labeled; edit any step label manually if needed.</li>
+              <li><strong>Clean Signal Multiplier (k · σ) and PDF Report:</strong> Set your desired <strong>Clean Signal Multiplier (k · σ)</strong> (recommended default: <code>2.5</code>) and scroll down to export the full <strong>PDF</strong> report.</li>
+            </ol>
+          </div>
+
+          <div class="shots-grid single">
+            <figure class="shot-card">
+              <img src="images/image19.png" alt="Interface do Extrema DR" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Interface do Extrema DR: configuração da câmera e curva Log, Batch Import, ajuste de k·σ e exportação em PDF.</span>
+                  <span class="lang-en">Extrema DR Interface: camera and Log curve setup, Batch Import, k·σ multiplier, and PDF report export.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= 3. COMO LER O RELATÓRIO & CURVAS ================= -->
+    <section id="metricas-curvas" class="section-block">
+      <span class="section-tag">
+        <span class="lang-pt">Leitura Analítica &amp; Compatibilidade</span>
+        <span class="lang-en">Analytical Readout &amp; Compatibility</span>
+      </span>
+
+      <h2 class="section-title">
+        <span class="lang-pt">Como Ler o Relatório &amp; Curvas Log Suportadas</span>
+        <span class="lang-en">How to Read the Report &amp; Supported Log Curves</span>
+      </h2>
+
+      <div class="lang-pt">
+        <p class="section-intro">
+          Todas as medições em stops são calculadas na luz linear inversa oficial de cada fabricante, tendo o cinza médio de <strong>18%</strong> como ponto zero de referência.
+        </p>
+      </div>
+
+      <div class="lang-en">
+        <p class="section-intro">
+          All stop measurements are computed in each manufacturer's official inverse linear light space, referenced to <strong>18%</strong> middle gray as zero.
+        </p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-cell">
+          <span class="metric-name">Total DR (Clean Signal)</span>
+          <p class="metric-desc">
+            <span class="lang-pt">Soma total de stops úteis entre o limiar de ruído limpo (<em>k · σ</em>) e o ponto de saturação (<em>clipping</em>) em cada sensibilidade.</span>
+            <span class="lang-en">Total usable stops between the clean noise threshold (<em>k · σ</em>) and the saturation ceiling (<em>clipping</em>) at each sensitivity.</span>
+          </p>
+        </div>
+
+        <div class="metric-cell">
+          <span class="metric-name">Above 18% / Below 18%</span>
+          <p class="metric-desc">
+            <span class="lang-pt">Distribuição do espaço tonal em stops acima (reserva de altas luzes) e abaixo (margem limpa de sombras) do cinza médio de 18%.</span>
+            <span class="lang-en">Tonal headroom split in stops above (highlight latitude) and below (clean shadow margin) 18% middle gray.</span>
+          </p>
+        </div>
+
+        <div class="metric-cell">
+          <span class="metric-name">Clip (% IRE) &amp; Pedestal (% IRE)</span>
+          <p class="metric-desc">
+            <span class="lang-pt">Nível percentual de IRE em que o sensor atinge o corte plano nas altas luzes (<em>Full Clip</em>) e o nível médio no escuro (<em>Black Frame</em>).</span>
+            <span class="lang-en">IRE percentage where the sensor hits flat saturation in highlights (<em>Full Clip</em>) and average dark level in the <em>Black Frame</em>.</span>
+          </p>
+        </div>
+
+        <div class="metric-cell">
+          <span class="metric-name">Sigma (σ) &amp; Clean Multiplier (k · σ)</span>
+          <p class="metric-desc">
+            <span class="lang-pt">Desvio-padrão (<em>σ</em>) dos pixels no escuro multiplicado pelo fator <em>k</em> escolhido para definir o piso estatístico acima do ruído.</span>
+            <span class="lang-en">Pixel standard deviation (<em>σ</em>) in the Black Frame multiplied by factor <em>k</em> to define the statistical clean-signal floor.</span>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <span class="section-tag">
+          <span class="lang-pt">Curvas Logarítmicas Suportadas</span>
+          <span class="lang-en">Supported Logarithmic Curves</span>
+        </span>
+        <div class="curves-list">
+          <span class="curve-pill">Canon Log 2</span>
+          <span class="curve-pill">Canon Log 3</span>
+          <span class="curve-pill">ARRI LogC3</span>
+          <span class="curve-pill">ARRI LogC4</span>
+          <span class="curve-pill">Sony S-Log3</span>
+          <span class="curve-pill">RED Log3G10</span>
+          <span class="curve-pill">Panasonic V-Log</span>
+          <span class="curve-pill">Fujifilm F-Log2</span>
+          <span class="curve-pill">DJI D-Log</span>
+          <span class="curve-pill">BMD Film Gen 5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. ESTUDOS DE CASO (EM BREVE) ================= -->
+    <section id="estudos-de-caso" class="section-block">
+      <span class="section-tag">
+        <span class="lang-pt">Ensaios Comparativos de Sensores</span>
+        <span class="lang-en">Comparative Sensor Reports</span>
+      </span>
+
+      <h2 class="section-title">
+        <span class="lang-pt">Estudos de Caso &amp; Testes de Câmera — Em breve</span>
+        <span class="lang-en">Camera Case Studies &amp; Sensor Tests — Coming soon</span>
+      </h2>
+
+      <div class="lang-pt">
+        <p class="section-intro">
+          Espaço reservado para os relatórios completos gerados no <strong>Extrema DR</strong> com tabelas comparativas por ISO nativo e EI. Os dados iniciais da <strong>Canon EOS C400 (Canon Log 2)</strong> já podem ser consultados no artigo de metodologia.
+        </p>
+      </div>
+
+      <div class="lang-en">
+        <p class="section-intro">
+          Dedicated space for complete <strong>Extrema DR</strong> sensor reports with comparative tables across native base ISOs and EIs. Preliminary data for the <strong>Canon EOS C400 (Canon Log 2)</strong> is already available in the methodology essay.
+        </p>
+      </div>
+
+      <div class="cases-grid">
+        <div class="case-placeholder">
+          <span class="case-badge">
+            <span class="lang-pt">Em preparação • Ensaio #01</span>
+            <span class="lang-en">In preparation • Report #01</span>
+          </span>
+          <h3>Canon EOS C400 — Canon Log 2 (Triple Base ISO)</h3>
+          <p>
+            <span class="lang-pt">Relatório completo em PDF e comparativo detalhado entre as bases nativas ISO 800, 3200 e 12800 em Cinema Exposure.</span>
+            <span class="lang-en">Full PDF report and detailed comparison across native base ISOs 800, 3200, and 12800 in Cinema Exposure mode.</span>
+          </p>
+        </div>
+
+        <div class="case-placeholder">
+          <span class="case-badge">
+            <span class="lang-pt">Em breve • Próximas Câmeras</span>
+            <span class="lang-en">Coming soon • Upcoming Cameras</span>
+          </span>
+          <h3>
+            <span class="lang-pt">Novos ensaios de câmeras de cinema digital</span>
+            <span class="lang-en">Upcoming digital cinema camera sensor reports</span>
+          </h3>
+          <p>
+            <span class="lang-pt">Avaliações padronizadas sob o mesmo protocolo de dois extremos para comparação direta entre sensores.</span>
+            <span class="lang-en">Standardized evaluations under the same Two Extremes protocol for direct cross-sensor comparison.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. INSTALAÇÃO NO MACOS ================= -->
+    <section id="instalacao-macos">
+      <span class="section-tag">macOS</span>
+      <h2 class="section-title">
+        <span class="lang-pt">Nota de Instalação no macOS (Versão de Testes)</span>
+        <span class="lang-en">macOS Installation Note (Test Build)</span>
+      </h2>
+
+      <div class="install-box">
+        <div class="lang-pt">
+          <h3>Como abrir o aplicativo na primeira execução</h3>
+          <ol>
+            <li>Abra o arquivo de imagem de disco (<code>.dmg</code>) quando disponível e arraste o ícone do <strong>Extrema DR</strong> para a pasta <strong>Aplicativos</strong>.</li>
+            <li>Na primeira abertura, clique com o <strong>botão direito</strong> (ou <code>Control + clique</code>) sobre o ícone do aplicativo na pasta Aplicativos e selecione <strong>Abrir</strong>.</li>
+            <li>Na janela de confirmação do macOS, clique novamente em <strong>Abrir</strong> para autorizar a execução local.</li>
+          </ol>
+        </div>
+
+        <div class="lang-en">
+          <h3>How to open the application on first launch</h3>
+          <ol>
+            <li>Mount the disk image (<code>.dmg</code>) once available and drag the <strong>Extrema DR</strong> icon into your <strong>Applications</strong> folder.</li>
+            <li>On first launch, <strong>right-click</strong> (or <code>Control-click</code>) the app icon inside Applications and choose <strong>Open</strong>.</li>
+            <li>In the macOS confirmation dialog, click <strong>Open</strong> again to authorize local execution.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <footer>
+    <span>João Castelo Branco, ABC</span>
+    <div class="footer-links">
+      <a href="/sobre-a-cinematografia/metodologia-teste-camera/" class="lang-pt">Artigo de Metodologia</a>
+      <a href="/sobre-a-cinematografia/metodologia-teste-camera/en/" class="lang-en">Methodology Article</a>
+      <a href="https://github.com/joao-castelo-branco" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:joao@joao-castelo-branco.com">Contato</a>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX PARA AMPLIAR CAPTURAS -->
+  <div id="zoom-lightbox" class="lightbox" onclick="closeZoom()">
+    <img id="zoom-img" src="" alt="" />
+    <div id="zoom-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const isEn = (lang === 'en');
+      document.body.classList.toggle('en-mode', isEn);
+      document.documentElement.lang = isEn ? 'en' : 'pt-BR';
+      document.getElementById('btn-pt').classList.toggle('active', !isEn);
+      document.getElementById('btn-en').classList.toggle('active', isEn);
+    }
+
+    function openZoom(imgEl) {
+      const figure = imgEl.closest('figure');
+      const isEn = document.body.classList.contains('en-mode');
+      const captionSpan = figure.querySelector(isEn ? 'figcaption .lang-en' : 'figcaption .lang-pt');
+      document.getElementById('zoom-img').src = imgEl.src;
+      document.getElementById('zoom-caption').textContent = captionSpan ? captionSpan.textContent.trim() : imgEl.alt;
+      document.getElementById('zoom-lightbox').classList.add('open');
+    }
+
+    function closeZoom() {
+      document.getElementById('zoom-lightbox').classList.remove('open');
+      document.getElementById('zoom-img').src = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeZoom();
+    });
+
+    // Suporte opcional a ?lang=en na URL
+    if (new URLSearchParams(window.location.search).get('lang') === 'en') {
+      setLang('en');
+    }
+  </script>
 </body>
 </html>
