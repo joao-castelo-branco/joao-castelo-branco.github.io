@@ -13,7 +13,7 @@
   <meta property="og:title" content="EXTREMA DR — Análise de Alcance Dinâmico de Sensores para Cinema Digital" />
   <meta property="og:description" content="Medição analítica de alcance dinâmico de sensores digitais pelo Método dos Dois Extremos, utilizando as equações inversas oficiais dos fabricantes." />
   <meta property="og:url" content="https://joao-castelo-branco.com/extrema-dr/" />
-  <meta property="og:image" content="https://joao-castelo-branco.com/extrema-dr/images/image19.png" />
+  <meta property="og:image" content="https://joao-castelo-branco.com/extrema-dr/images/image11.png" />
 
   <style>
     :root {
@@ -197,7 +197,6 @@
       margin-bottom: 1.1rem;
     }
 
-    /* Botão Download Desabilitado / Pré-lançamento */
     .btn-download-soon {
       display: inline-flex;
       align-items: center;
@@ -886,6 +885,7 @@
             </ul>
           </div>
 
+          <!-- Imagens exatas do Google Docs na Parte 1 (Black Frame): image1, image8, image18 -->
           <div class="shots-grid three">
             <figure class="shot-card">
               <img src="images/image1.png" alt="Waveform RGB Black Frame ISO/EI baixo" onclick="openZoom(this)" />
@@ -899,7 +899,7 @@
             </figure>
 
             <figure class="shot-card">
-              <img src="images/image2.png" alt="Waveform RGB Black Frame ISO/EI alto" onclick="openZoom(this)" />
+              <img src="images/image8.png" alt="Waveform RGB Black Frame ISO/EI alto" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt">Waveform RGB de EI/ISO mais alto (ex.: ISO 6400 / EI 800)</span>
@@ -910,7 +910,7 @@
             </figure>
 
             <figure class="shot-card">
-              <img src="images/image3.png" alt="Waveform RGB Parade do Black Frame" onclick="openZoom(this)" />
+              <img src="images/image18.png" alt="Waveform RGB Parade do Black Frame" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt">Comportamento dos três canais na waveform estilo Parade</span>
@@ -941,20 +941,32 @@
             </div>
           </div>
 
-          <div class="shots-grid three">
+          <!-- Imagens exatas do Google Docs na Parte 1 (Full Clip): image3, image12, image4, image15 -->
+          <div class="shots-grid">
             <figure class="shot-card">
-              <img src="images/image4.png" alt="Waveform RGB Full Clip certo" onclick="openZoom(this)" />
+              <img src="images/image3.png" alt="Waveform RGB Full Clip certo" onclick="openZoom(this)" />
               <figcaption>
                 <span>
-                  <span class="lang-pt"><strong>Certo:</strong> Waveform RGB com apenas uma linha branca única no teto; qualquer cor abaixo indica clipping incompleto.</span>
-                  <span class="lang-en"><strong>Correct:</strong> Single flat white line at the ceiling; any colored trace below means incomplete clipping.</span>
+                  <span class="lang-pt"><strong>Certo (Waveform RGB):</strong> Vemos apenas uma linha branca única no teto; se alguma informação colorida aparecer abaixo, nem todos os canais estão completamente clipados.</span>
+                  <span class="lang-en"><strong>Correct (RGB Waveform):</strong> A single flat white line at the ceiling; any colored trace below means at least one channel is not fully clipped.</span>
                 </span>
                 <span class="zoom-badge">Zoom +</span>
               </figcaption>
             </figure>
 
             <figure class="shot-card">
-              <img src="images/image5.png" alt="Waveform RGB Full Clip errado" onclick="openZoom(this)" />
+              <img src="images/image12.png" alt="Waveform Parade Full Clip certo" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt"><strong>Certo (Waveform Parade):</strong> Os três canais (R, G e B) alinhados no teto máximo de saturação.</span>
+                  <span class="lang-en"><strong>Correct (Parade Waveform):</strong> All three channels (R, G, and B) aligned at the maximum saturation ceiling.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <img src="images/image4.png" alt="Waveform RGB Full Clip errado" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt"><strong>Errado (Waveform RGB):</strong> Canal azul abaixo do teto de saturação.</span>
@@ -965,7 +977,7 @@
             </figure>
 
             <figure class="shot-card">
-              <img src="images/image6.png" alt="Waveform Parade Full Clip errado" onclick="openZoom(this)" />
+              <img src="images/image15.png" alt="Waveform Parade Full Clip errado" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt"><strong>Errado (Waveform Parade):</strong> Mesma imagem evidenciando o canal azul sem clipping.</span>
@@ -1015,9 +1027,10 @@
             </ul>
           </div>
 
+          <!-- Imagens exatas do Google Docs na Parte 2 (Master Settings): image2, image13 -->
           <div class="shots-grid">
             <figure class="shot-card">
-              <img src="images/image7.png" alt="Project Settings Master Settings Timeline Resolution" onclick="openZoom(this)" />
+              <img src="images/image2.png" alt="Project Settings Master Settings Timeline Resolution" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt">Project Settings &gt; Master Settings: Timeline resolution nativa 1:1.</span>
@@ -1028,7 +1041,7 @@
             </figure>
 
             <figure class="shot-card">
-              <img src="images/image8.png" alt="Project Settings Video Monitoring Data levels Full" onclick="openZoom(this)" />
+              <img src="images/image13.png" alt="Project Settings Video Monitoring Data levels Full" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt">Project Settings &gt; Master Settings: Video Monitoring &gt; Data levels em Full.</span>
@@ -1040,24 +1053,23 @@
           </div>
 
           <div class="lang-pt">
-            <h3>2. Project Settings &gt; Color Management &amp; Image Scaling</h3>
+            <h3>2. Project Settings &gt; Color Management</h3>
             <ul>
-              <li><strong>Image Scaling:</strong> Em <em>Mismatched resolution files</em>, selecione <strong>Center crop with no resizing</strong> para garantir mapeamento de pixel 1:1.</li>
-              <li><strong>Color Management:</strong> Defina <strong>Color Science</strong> como <strong>DaVinci YRGB</strong> (padrão). Não utilize <em>DaVinci YRGB Color Managed</em> nem <em>ACES</em>, e mantenha <strong>3D Input/Output LUT</strong> desativados.</li>
+              <li>Defina <strong>Color Science</strong> como <strong>DaVinci YRGB</strong> (padrão). Não utilize <em>DaVinci YRGB Color Managed</em> nem <em>ACES</em>, e mantenha <strong>3D Input/Output LUT</strong> desativados.</li>
             </ul>
           </div>
 
           <div class="lang-en">
-            <h3>2. Project Settings &gt; Color Management &amp; Image Scaling</h3>
+            <h3>2. Project Settings &gt; Color Management</h3>
             <ul>
-              <li><strong>Image Scaling:</strong> Under <em>Mismatched resolution files</em>, select <strong>Center crop with no resizing</strong> to guarantee 1:1 pixel mapping.</li>
-              <li><strong>Color Management:</strong> Set <strong>Color Science</strong> to <strong>DaVinci YRGB</strong> (standard). Do not use <em>DaVinci YRGB Color Managed</em> or <em>ACES</em>, and keep <strong>3D Input/Output LUTs</strong> disabled.</li>
+              <li>Set <strong>Color Science</strong> to <strong>DaVinci YRGB</strong> (standard). Do not use <em>DaVinci YRGB Color Managed</em> or <em>ACES</em>, and keep <strong>3D Input/Output LUTs</strong> disabled.</li>
             </ul>
           </div>
 
+          <!-- Imagem exata do Google Docs na Parte 2 (Color Management): image5 -->
           <div class="shots-grid single">
             <figure class="shot-card">
-              <img src="images/image9.png" alt="Project Settings Color Management DaVinci YRGB" onclick="openZoom(this)" />
+              <img src="images/image5.png" alt="Project Settings Color Management DaVinci YRGB" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt">Project Settings &gt; Color Management: DaVinci YRGB padrão sem LUTs de entrada ou saída.</span>
@@ -1109,9 +1121,10 @@
             </ul>
           </div>
 
+          <!-- Imagens exatas do Google Docs na Parte 3 (Decodificação RAW e Aba Color): image6, image19 -->
           <div class="shots-grid">
             <figure class="shot-card">
-              <img src="images/image10.png" alt="Inspector Image Camera RAW" onclick="openZoom(this)" />
+              <img src="images/image6.png" alt="Inspector Image Camera RAW" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt">Inspector &gt; Image (Camera RAW) com parâmetros neutros e curva nativa.</span>
@@ -1122,7 +1135,7 @@
             </figure>
 
             <figure class="shot-card">
-              <img src="images/image11.png" alt="Aba Color sem nodes ativos" onclick="openZoom(this)" />
+              <img src="images/image19.png" alt="Aba Color sem nodes ativos" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt">Aba Color sem nenhum node de correção ativo.</span>
@@ -1149,9 +1162,10 @@
             </ul>
           </div>
 
+          <!-- Imagens exatas do Google Docs na Parte 3 (Scopes Black Frame): image1, image8 -->
           <div class="shots-grid">
             <figure class="shot-card">
-              <img src="images/image12.png" alt="Scopes Resolve Black Frame ISO baixo" onclick="openZoom(this)" />
+              <img src="images/image1.png" alt="Scopes Resolve Black Frame ISO baixo" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt">Black Frame — EI/ISO baixo (ex.: ISO 200 / EI 200).</span>
@@ -1162,7 +1176,7 @@
             </figure>
 
             <figure class="shot-card">
-              <img src="images/image13.png" alt="Scopes Resolve Black Frame ISO alto" onclick="openZoom(this)" />
+              <img src="images/image8.png" alt="Scopes Resolve Black Frame ISO alto" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt">Black Frame — EI/ISO mais alto (ex.: ISO 6400 / EI 800).</span>
@@ -1185,9 +1199,10 @@
             </ul>
           </div>
 
+          <!-- Imagens exatas do Google Docs na Parte 3 (Scopes Full Clip): image3, image4 -->
           <div class="shots-grid">
             <figure class="shot-card">
-              <img src="images/image14.png" alt="Scopes Resolve Full Clip certo" onclick="openZoom(this)" />
+              <img src="images/image3.png" alt="Scopes Resolve Full Clip certo" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt"><strong>Certo:</strong> Três canais perfeitamente alinhados no teto de clipping.</span>
@@ -1198,7 +1213,7 @@
             </figure>
 
             <figure class="shot-card">
-              <img src="images/image15.png" alt="Scopes Resolve Full Clip errado" onclick="openZoom(this)" />
+              <img src="images/image4.png" alt="Scopes Resolve Full Clip errado" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt"><strong>Errado:</strong> Canal abaixo do limite de clipping (queda/degrau).</span>
@@ -1246,9 +1261,10 @@
             </ul>
           </div>
 
+          <!-- Imagem exata do Google Docs na Parte 4.1 (Timeline): image17 -->
           <div class="shots-grid single">
             <figure class="shot-card">
-              <img src="images/image16.png" alt="Timeline organizada em ordem alternada" onclick="openZoom(this)" />
+              <img src="images/image17.png" alt="Timeline organizada em ordem alternada" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt">Timeline organizada com 1 frame por clipe em ordem alternada (Black Frame / Full Clip).</span>
@@ -1273,14 +1289,6 @@
                 </ul>
               </li>
             </ul>
-
-            <h3>3. Configurações da Aba File (Nomenclatura Automática)</h3>
-            <ul>
-              <li><strong>Filename:</strong> Marque a opção <strong>Custom name</strong>, edite para o nome da câmera e clique no símbolo <code>+</code> ao lado direito da caixa de texto para adicionar a opção <code>ISO</code> — assim cada frame terá o ISO usado no nome, facilitando a importação no <strong>Extrema DR</strong>.</li>
-              <li>Marque <strong>Use unique filenames</strong> e selecione <strong>Prefix</strong>. Isso numera automaticamente os arquivos na ordem da timeline (<code>0001_C400_ISO...</code>, <code>0002_C400_ISO...</code>), permitindo o carregamento automático em lote (<strong>Batch Import</strong>) dentro do <strong>Extrema DR</strong>.</li>
-              <li><strong>Location:</strong> Escolha uma pasta do seu computador para salvar os frames.</li>
-              <li><strong>Exportação:</strong> Clique em <strong>Add to Render Queue</strong> e depois em <strong>Render All</strong>.</li>
-            </ul>
           </div>
 
           <div class="lang-en">
@@ -1297,19 +1305,12 @@
                 </ul>
               </li>
             </ul>
-
-            <h3>3. File Tab Configuration (Automatic Sequential Naming)</h3>
-            <ul>
-              <li><strong>Filename:</strong> Select <strong>Custom name</strong>, enter the camera name, and click the <code>+</code> icon on the right side of the text field to insert the <code>ISO</code> metadata tag so each frame carries its sensitivity in the filename.</li>
-              <li>Check <strong>Use unique filenames</strong> and select <strong>Prefix</strong>. This automatically numbers files in timeline order (<code>0001_C400_ISO...</code>, <code>0002_C400_ISO...</code>), enabling automatic <strong>Batch Import</strong> in <strong>Extrema DR</strong>.</li>
-              <li><strong>Location:</strong> Select your destination folder.</li>
-              <li><strong>Render:</strong> Click <strong>Add to Render Queue</strong> and then click <strong>Render All</strong>.</li>
-            </ul>
           </div>
 
-          <div class="shots-grid">
+          <!-- Imagem exata do Google Docs na Parte 4.2 (Aba Video): image14 -->
+          <div class="shots-grid single">
             <figure class="shot-card">
-              <img src="images/image17.png" alt="Deliver Video Settings TIFF 16-bit Full" onclick="openZoom(this)" />
+              <img src="images/image14.png" alt="Deliver Video Settings TIFF 16-bit Full" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt">Página Deliver &gt; Aba Video: Individual clips, TIFF RGB 16 bits, Compression None, Data Levels Full.</span>
@@ -1318,13 +1319,55 @@
                 <span class="zoom-badge">Zoom +</span>
               </figcaption>
             </figure>
+          </div>
 
+          <div class="lang-pt">
+            <h3>3. Configurações da Aba File (Nomenclatura Automática)</h3>
+            <ul>
+              <li><strong>Filename:</strong> Marque a opção <strong>Custom name</strong>, edite para o nome da câmera e clique no símbolo <code>+</code> ao lado direito da caixa de texto para adicionar a opção <code>ISO</code> — assim cada frame terá o ISO usado no nome, facilitando a importação no <strong>Extrema DR</strong>.</li>
+              <li>Marque <strong>Use unique filenames</strong> e selecione <strong>Prefix</strong>. Isso numera automaticamente os arquivos na ordem da timeline (<code>0001_C400_ISO...</code>, <code>0002_C400_ISO...</code>), permitindo o carregamento automático em lote (<strong>Batch Import</strong>) dentro do <strong>Extrema DR</strong>.</li>
+              <li><strong>Location:</strong> Escolha uma pasta do seu computador para salvar os frames.</li>
+            </ul>
+
+            <h3>4. Exporte os Frames</h3>
+            <ul>
+              <li>Clique em <strong>Add to Render Queue</strong> e depois em <strong>Render All</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="lang-en">
+            <h3>3. File Tab Configuration (Automatic Sequential Naming)</h3>
+            <ul>
+              <li><strong>Filename:</strong> Select <strong>Custom name</strong>, enter the camera name, and click the <code>+</code> icon on the right side of the text field to insert the <code>ISO</code> metadata tag so each frame carries its sensitivity in the filename.</li>
+              <li>Check <strong>Use unique filenames</strong> and select <strong>Prefix</strong>. This automatically numbers files in timeline order (<code>0001_C400_ISO...</code>, <code>0002_C400_ISO...</code>), enabling automatic <strong>Batch Import</strong> in <strong>Extrema DR</strong>.</li>
+              <li><strong>Location:</strong> Select your destination folder.</li>
+            </ul>
+
+            <h3>4. Render Frames</h3>
+            <ul>
+              <li>Click <strong>Add to Render Queue</strong> and then click <strong>Render All</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- Imagens exatas do Google Docs nas Partes 4.3 e 4.4 (Aba File e Render Queue): image7, image16 -->
+          <div class="shots-grid">
             <figure class="shot-card">
-              <img src="images/image18.png" alt="Deliver File Settings Custom name ISO Prefix" onclick="openZoom(this)" />
+              <img src="images/image7.png" alt="Deliver File Settings Custom name ISO Prefix" onclick="openZoom(this)" />
               <figcaption>
                 <span>
                   <span class="lang-pt">Página Deliver &gt; Aba File: Custom name + tag ISO, Use unique filenames + Prefix.</span>
                   <span class="lang-en">Deliver Page &gt; File Tab: Custom name + ISO tag, Use unique filenames + Prefix.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <img src="images/image16.png" alt="Deliver Add to Render Queue e Render All" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">Fila de renderização (Render Queue): clique em Add to Render Queue e depois em Render All.</span>
+                  <span class="lang-en">Render Queue: click Add to Render Queue and then Render All.</span>
                 </span>
                 <span class="zoom-badge">Zoom +</span>
               </figcaption>
@@ -1353,26 +1396,75 @@
           <div class="lang-pt">
             <ol>
               <li><strong>Identificação da Câmera e Curva Log:</strong> Edite o nome da câmera e escolha o espaço de cor e curva gamma correspondentes.</li>
-              <li><strong>Importação dos Arquivos:</strong> Se todos os passos anteriores foram feitos conforme o indicado, utilize o modo de <strong>Importação Rápida em Lote (Batch Import)</strong>: basta arrastar todos os TIFFs ordenados por nome da pasta em que foram salvos. Caso a nomenclatura ou a ordem não tenha sido seguida, é possível importar cada frame individualmente em cada ponto. Depois de importar tudo, confira se a identificação de cada ISO/EI está correta; caso não nomeie automaticamente de maneira exata, edite manualmente o rótulo de cada ponto.</li>
-              <li><strong>Multiplicador de Ruído Limpo (k · σ) e Relatório PDF:</strong> Configure o <strong>Multiplicador de Ruído Limpo (k · σ)</strong> desejado (padrão recomendado: <code>2.5</code>) e role para baixo para encontrar o botão de exportação do relatório completo em <strong>PDF</strong>.</li>
             </ol>
           </div>
 
           <div class="lang-en">
             <ol>
               <li><strong>Camera Identification and Log Curve:</strong> Enter the camera model name and select the matching color space and logarithmic gamma curve.</li>
+            </ol>
+          </div>
+
+          <!-- Imagem exata do Google Docs na Parte 5.1: image11 -->
+          <div class="shots-grid single">
+            <figure class="shot-card">
+              <img src="images/image11.png" alt="Extrema DR Identificação da Câmera e Curva Log" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">1. Configuração do nome da câmera, espaço de cor e curva gamma correspondente no Extrema DR.</span>
+                  <span class="lang-en">1. Setting the camera name, color space, and matching gamma curve in Extrema DR.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lang-pt">
+            <ol start="2">
+              <li><strong>Importação dos Arquivos:</strong> Se todos os passos anteriores foram feitos conforme o indicado, utilize o modo de <strong>Importação Rápida em Lote (Batch Import)</strong>: basta arrastar todos os TIFFs ordenados por nome da pasta em que foram salvos. Caso a nomenclatura ou a ordem não tenha sido seguida, é possível importar cada frame individualmente em cada ponto. Depois de importar tudo, confira se a identificação de cada ISO/EI está correta; caso não nomeie automaticamente de maneira exata, edite manualmente o rótulo de cada ponto.</li>
+            </ol>
+          </div>
+
+          <div class="lang-en">
+            <ol start="2">
               <li><strong>Importing Frames:</strong> If all previous steps were followed, use <strong>Quick Batch Import</strong>: simply drag and drop all name-sorted TIFF files from your export folder. If naming or ordering was not followed, upload each frame individually into its corresponding slot. Verify that every ISO/EI step is properly labeled; edit any step label manually if needed.</li>
+            </ol>
+          </div>
+
+          <!-- Imagem exata do Google Docs na Parte 5.2: image10 -->
+          <div class="shots-grid single">
+            <figure class="shot-card">
+              <img src="images/image10.png" alt="Extrema DR Batch Import e conferência dos pontos ISO/EI" onclick="openZoom(this)" />
+              <figcaption>
+                <span>
+                  <span class="lang-pt">2. Importação Rápida em Lote (Batch Import) e conferência/edição dos rótulos de cada ISO/EI.</span>
+                  <span class="lang-en">2. Quick Batch Import and verification/editing of each ISO/EI step label.</span>
+                </span>
+                <span class="zoom-badge">Zoom +</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lang-pt">
+            <ol start="3">
+              <li><strong>Multiplicador de Ruído Limpo (k · σ) e Relatório PDF:</strong> Configure o <strong>Multiplicador de Ruído Limpo (k · σ)</strong> desejado (padrão recomendado: <code>2.5</code>) e role para baixo para encontrar o botão de exportação do relatório completo em <strong>PDF</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="lang-en">
+            <ol start="3">
               <li><strong>Clean Signal Multiplier (k · σ) and PDF Report:</strong> Set your desired <strong>Clean Signal Multiplier (k · σ)</strong> (recommended default: <code>2.5</code>) and scroll down to export the full <strong>PDF</strong> report.</li>
             </ol>
           </div>
 
+          <!-- Imagem exata do Google Docs na Parte 5.3: image9 -->
           <div class="shots-grid single">
             <figure class="shot-card">
-              <img src="images/image19.png" alt="Interface do Extrema DR" onclick="openZoom(this)" />
+              <img src="images/image9.png" alt="Extrema DR Multiplicador de Ruído Limpo e Exportação PDF" onclick="openZoom(this)" />
               <figcaption>
                 <span>
-                  <span class="lang-pt">Interface do Extrema DR: configuração da câmera e curva Log, Batch Import, ajuste de k·σ e exportação em PDF.</span>
-                  <span class="lang-en">Extrema DR Interface: camera and Log curve setup, Batch Import, k·σ multiplier, and PDF report export.</span>
+                  <span class="lang-pt">3. Ajuste do Multiplicador de Ruído Limpo (k · σ) e botão de exportação do relatório em PDF.</span>
+                  <span class="lang-en">3. Adjusting the Clean Signal Multiplier (k · σ) and exporting the PDF report.</span>
                 </span>
                 <span class="zoom-badge">Zoom +</span>
               </figcaption>
@@ -1588,7 +1680,6 @@
       if (e.key === 'Escape') closeZoom();
     });
 
-    // Suporte opcional a ?lang=en na URL
     if (new URLSearchParams(window.location.search).get('lang') === 'en') {
       setLang('en');
     }
